@@ -133,7 +133,7 @@ Programming tips:
 * Use string methods instead of the string module. They're faster and have the same API as Unicode strings.
 * String `.startswith()` and `.endswith()` are less error prone than string slicing.
 * Use e.g. `isinstance(obj, int)` instead of `type(obj) is type(1)` to check an object's type. Use `isinstance(obj, basestring)` to accept both str and unicode.
-* Use `string.join()` rather than `+=` in a loop to combine strings. It takes linear rather than n^2 time.
+* Use `a_string.join()` rather than looping over `a_string += stuff` to combine strings. It takes linear rather than n^2 time.
 
 
 
