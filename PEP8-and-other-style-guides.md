@@ -8,8 +8,8 @@ See https://www.python.org/dev/peps/pep-0008/
 The point of style guides is to increase code readability, reduce the likelihood of some bugs, and make it easier for programmers to collaborate and merge code. But don't overdo consistency.
 
 
-Main Style Guidelines to decide on
-----------------------------------
+Main PEP8 Style Guidelines to decide on
+---------------------------------------
 * Use 4 spaces per indentation level. Tabs should be used solely to remain consistent with code that is already indented with tabs.
   * Python 3 disallows mixing the use of tab and space indentation.
   * I turned off PyCharm's warning about tabs for the wcEcoli project. It still warns about mixed tabs and spaces.
@@ -30,7 +30,7 @@ Main Style Guidelines to decide on
 
   Occasionally there are good reasons to break this rule, like `import pdb`.
 
-* Avoid wildcard imports (from <module> import *).
+* Avoid wildcard imports (`from <module> import *`).
 
 * Use `if x is None:` or `if x is not None:` rather than `==` or `!=`, and likewise for other singletons like enum values (see pip enum34). It states a simpler aim. It's faster, esp. if it avoids calling a custom `__eq__()` method, and it might avoid exceptions or incorrect results in `__eq__(None)`.
 
@@ -47,15 +47,16 @@ Other PEP8 Style Recommendations
 --------------------------------
 * Recommendations for continuation indentation:
 
-        foo = long_function_name(var_one, var_two,
-                                 var_three, var_four)
+      foo = long_function_name(var_one, var_two,
+                               var_three, var_four)
   or
-        def long_function_name(
-                var_one, var_two, var_three,
-                var_four):
-            print(var_one)
 
-  PyCharm is configurable but it does this by default. If you use the Refactor command to rename "long_function_name" it will suitably adjust the indentation of the continuation lines.
+      def long_function_name(
+              var_one, var_two, var_three,
+              var_four):
+          print(var_one)
+
+  PyCharm is configurable but it implements this indentation style by default, and using the Refactor command to rename "long_function_name" will suitably adjust the indentation of the continuation lines.
 
 * Prefer to put a line break before a binary operator, but after is also OK.
 
@@ -67,28 +68,28 @@ Other PEP8 Style Recommendations
 
 * Order:
 
-    """Module docstring."""
-    from __future__ import ...
-    __all__ = ['a', 'b', 'c']  # and other "dunder" settings like __version__ and __author__
-    imports
-    code
+      """Module docstring."""
+      from __future__ import ...
+      __all__ = ['a', 'b', 'c']  # and other "dunder" settings like __version__ and __author__
+      imports
+      code
 
 * `"""Doc strings in triple quotes."""` whether it's one line or many. The `"""` that ends a multiline docstring should be on a line by itself.
 
-* Spacing this way (see the PEP8 doc for counter-examples):
+* Spacing like this (see the PEP8 doc for explanation):
 
-    spam(ham[1], {eggs: 2, salsa: 10})
-    foo = (0,)
-    if x == 4: print x, y; x, y = y, x  # but multiple statements on the same line are generally discouraged
-    ham[1:9], ham[1:9:3], ham[:9:3], ham[1::3], ham[1:9:]
-    ham[lower+offset : upper+offset]
-    spam(1) < spam(2)
-    dct['key'] += lst[index]
-    x = 1
-    long_variable = (3, 10)
-    c = magic(real=1.0, imag=10.5)
-    def munge(input: AnyStr, sep: AnyStr = None, limit=1000): ...  # Space around keyword arg `=` when there's an annotation.
-    hypot2 = x*x + y*y
+      spam(ham[1], {eggs: 2, salsa: 10})
+      foo = (0,)
+      if x == 4: print x, y; x, y = y, x  # but multiple statements on the same line are generally discouraged
+      ham[1:9], ham[1:9:3], ham[:9:3], ham[1::3], ham[1:9:]
+      ham[lower+offset : upper+offset]
+      spam(1) < spam(2)
+      dct['key'] += lst[index]
+      x = 1
+      long_variable = (3, 10)
+      c = magic(real=1.0, imag=10.5)
+      def munge(input: AnyStr, sep: AnyStr = None, limit=1000): ...  # Space around keyword arg `=` when there's an annotation.
+      hypot2 = x*x + y*y
 
   Avoid trailing whitespace. A backslash followed by a space and a newline does not count as a line continuation marker.
 
@@ -100,9 +101,9 @@ Other PEP8 Style Recommendations
 
 * Comments should be complete sentences. The first word should be capitalized unless it's an identifier that begins with a lower case letter.
 
-* ClassName, __mangled_class_attribute_name, decorator_name, ExceptionName (usually ends with "Error"), function_name, function_parameter_name, GLOBAL_CONSTANT_NAME, global_var_name, instance_var_name, _internal_name, local_var_name, method_name, module_name, package (underscores are discouraged).
+* `ClassName, __mangled_class_attribute_name, decorator_name, ExceptionName (usually ends with "Error"), function_name, function_parameter_name, GLOBAL_CONSTANT_NAME, global_var_name, instance_var_name, _internal_name, local_var_name, method_name, module_name, package` (underscores are discouraged).
     * Public names follow conventions for usage rather than implementation.
-    * `yield_` trailing "_" to avoid conflict with a Python keyword.
+    * `yield_` with a trailing "_" to avoid conflicting with a Python keyword.
     * Don't invent `__double_leading_and_trailing_underscore__` special names.
     * Always use `self` for the first argument of an instance method and `cls` for the first argument of a class method.
     * Maybe use the function_name convention for a class that's primarily used as a callable, e.g. a decorator.
@@ -114,12 +115,12 @@ Other PEP8 Style Recommendations
 
 * Documented interfaces are considered public, unless the documentation says they're provisional or internal. Undocumented interfaces are assumed to be internal.
 
-* The __all__ attribute is useful for introspection.
+* The `__all__` attribute is useful for introspection.
 
 Programming tips:
 
 * `if x is not None` is more readable than `if not x is None`.
-* When implementing ordering operations with rich comparisons, it's best to implement all six operations or use the functools.total_ordering() decorator to fill them out.
+* When implementing ordering operations with rich comparisons, it's best to implement all six operations or use the `functools.total_ordering()` decorator to fill them out.
 * Use `def f(x): return 2*x` instead of `f = lambda x: 2*x` for more helpful stack traces.
 * Derive exceptions from Exception rather than BaseException unless catching it is almost always the wrong thing to do.
 * When designing and raising exceptions aim to answer the question "What went wrong?" rather than only indicating "A problem occurred."
@@ -127,17 +128,17 @@ Programming tips:
 * Use the bare `except:` clause only when printing/logging the traceback.
 * Use the form `except Exception as exc:` to bind the exception name.
 * Limit a `try` clause to a narrow range of code so it only doesn't bury totally unexpected exceptions.
-* Use a `with` statement or try/finally to ensure cleanup gets done. For a file-like object that that doesn't support the `with` statement, use `with contextlib.closing(urllib.urlopen("https://www.python.org/"))`.
+* Use a `with` statement or try/finally to ensure cleanup gets done. For a file-like object that that doesn't support the `with` statement, use `with contextlib.closing(urllib.urlopen("https://www.python.org/")):`.
 * In a subroutine, make either all or none of the `return` statements return an explicit value.
 * Use string methods instead of the string module. They're faster and have the same API as Unicode strings.
-* String .startswith() and .endswith() are less error prone than string slicing.
+* String `.startswith()` and `.endswith()` are less error prone than string slicing.
 * Use e.g. `isinstance(obj, int)` instead of `type(obj) is type(1)` to check an object's type. Use `isinstance(obj, basestring)` to accept both str and unicode.
 * Use `string.join()` rather than `+=` in a loop to combine strings. It takes linear rather than n^2 time.
 
 
 
-Items from Google's Python Style Guide
-======================================
+From Google's Python Style Guide
+================================
 
 See https://google.github.io/styleguide/pyguide.html
 
@@ -160,4 +161,4 @@ See https://google.github.io/styleguide/pyguide.html
 
 Other Style Recommendations
 ===========================
-* It's common to write floating point literals like `1.0` or `0.1` rather than `1.` or `.1` for clarity, but NumPy uses `1.` and `0.1` so maybe we should follow suit.
+* It's common to write floating point literals like `1.0` or `0.1` rather than `1.` or `.1` for clarity, but NumPy uses `1.` and `0.1` so I guess we should follow suit.
