@@ -1,0 +1,163 @@
+_I condensed the PEP8 and Google style guides here. Let's discuss which parts to adopt at a "flag day" or gradually. -- Jerry_
+
+
+# PEP8
+
+See https://www.python.org/dev/peps/pep-0008/
+
+The point of style guides is to increase code readability, reduce the likelihood of some bugs, and make it easier for programmers to collaborate and merge code. But don't overdo consistency.
+
+
+Main Style Guidelines to decide on
+----------------------------------
+* Use 4 spaces per indentation level. Tabs should be used solely to remain consistent with code that is already indented with tabs.
+  * Python 3 disallows mixing the use of tab and space indentation.
+  * I turned off PyCharm's warning about tabs for the wcEcoli project. It still warns about mixed tabs and spaces.
+  * `python -t sourcefile.py` to get warnings about code that illegally mixes tabs and spaces. Use -tt to make these be errors.
+  * Using spaces is very common and avoids some tab/space bugs.
+
+* Use ASCII text in Python 2; UTF-8 in Python 3. Otherwise the file needs an encoding declaration.
+
+* "Limit all lines to a maximum of 79 characters. Some teams use 99 characters. For flowing long blocks of text with fewer structural restrictions (docstrings or comments), the line length should be limited to 72 characters."
+
+  [A standard line length aids editor window layout and diff displays, but bio simulations might have too many long names to aim for 79 characters. Personally I find it hard to stay within a hard limit but like to have a target. Why narrower lines for docstrings and comments? -- Jerry]
+
+* Don't use implicit relative imports (e.g. `from Settings import Settings` where Settings is in the same directory) because it doesn't work in Python 3.x
+
+  So use `from .Settings import Settings` instead, or `from path.to.Settings import Settings`?
+
+* Put imports at the top of the file. Import separate modules on separate lines.
+
+  Occasionally there are good reasons to break this rule, like `import pdb`.
+
+* Avoid wildcard imports (from <module> import *).
+
+* Use `if x is None:` or `if x is not None:` rather than `==` or `!=`, and likewise for other singletons like enum values (see pip enum34). It states a simpler aim. It's faster, esp. if it avoids calling a custom `__eq__()` method, and it might avoid exceptions or incorrect results in `__eq__(None)`.
+
+* Prefer to use Python's implied line continuation inside parentheses, brackets and braces over a backslash for line continuation.
+
+* Write docstrings for all public modules, functions, classes, and methods.
+
+  This is a nice goal.
+
+* Comments that contradict the code are worse than no comments.
+
+
+Other PEP8 Style Recommendations
+--------------------------------
+* Recommendations for continuation indentation:
+
+        foo = long_function_name(var_one, var_two,
+                                 var_three, var_four)
+  or
+        def long_function_name(
+                var_one, var_two, var_three,
+                var_four):
+            print(var_one)
+
+  PyCharm is configurable but it does this by default. If you use the Refactor command to rename "long_function_name" it will suitably adjust the indentation of the continuation lines.
+
+* Prefer to put a line break before a binary operator, but after is also OK.
+
+* Two blank lines between top-level definitions, one blank line between method definitions. Other blank lines sparingly.
+
+* Import order: standard library imports, blank line, third party imports, blank line, local imports.
+
+* Prefer absolute to relative imports. [The Google style guide says never use relative imports.]
+
+* Order:
+
+    """Module docstring."""
+    from __future__ import ...
+    __all__ = ['a', 'b', 'c']  # and other "dunder" settings like __version__ and __author__
+    imports
+    code
+
+* `"""Doc strings in triple quotes."""` whether it's one line or many. The `"""` that ends a multiline docstring should be on a line by itself.
+
+* Spacing this way (see the PEP8 doc for counter-examples):
+
+    spam(ham[1], {eggs: 2, salsa: 10})
+    foo = (0,)
+    if x == 4: print x, y; x, y = y, x  # but multiple statements on the same line are generally discouraged
+    ham[1:9], ham[1:9:3], ham[:9:3], ham[1::3], ham[1:9:]
+    ham[lower+offset : upper+offset]
+    spam(1) < spam(2)
+    dct['key'] += lst[index]
+    x = 1
+    long_variable = (3, 10)
+    c = magic(real=1.0, imag=10.5)
+    def munge(input: AnyStr, sep: AnyStr = None, limit=1000): ...  # Space around keyword arg `=` when there's an annotation.
+    hypot2 = x*x + y*y
+
+  Avoid trailing whitespace. A backslash followed by a space and a newline does not count as a line continuation marker.
+
+  Consider whitespace around the lower priority operators. Put zero or one space on both sides of a binary operator (ignoring indentation).
+
+* Avoid compound statements on one line.
+
+      if foo == 'blah': do_something()
+
+* Comments should be complete sentences. The first word should be capitalized unless it's an identifier that begins with a lower case letter.
+
+* ClassName, __mangled_class_attribute_name, decorator_name, ExceptionName (usually ends with "Error"), function_name, function_parameter_name, GLOBAL_CONSTANT_NAME, global_var_name, instance_var_name, _internal_name, local_var_name, method_name, module_name, package (underscores are discouraged).
+    * Public names follow conventions for usage rather than implementation.
+    * `yield_` trailing "_" to avoid conflict with a Python keyword.
+    * Don't invent `__double_leading_and_trailing_underscore__` special names.
+    * Always use `self` for the first argument of an instance method and `cls` for the first argument of a class method.
+    * Maybe use the function_name convention for a class that's primarily used as a callable, e.g. a decorator.
+    * Don't use `l`, `O`, or `I` for single character variable names.
+    * `mixedCase` variables only where that's already the prevailing style.
+    * Should we make exceptions for scientific conventions like `Kcat` and math conventions like matrix `M`?
+        * John: In favor of the naming conventions. `k_cat` or even better `catalytic_rate`, and any name is better than a single letter.
+    * Avoid using properties for expensive operations. The attribute notation suggests it's cheap.
+
+* Documented interfaces are considered public, unless the documentation says they're provisional or internal. Undocumented interfaces are assumed to be internal.
+
+* The __all__ attribute is useful for introspection.
+
+Programming tips:
+
+* `if x is not None` is more readable than `if not x is None`.
+* When implementing ordering operations with rich comparisons, it's best to implement all six operations or use the functools.total_ordering() decorator to fill them out.
+* Use `def f(x): return 2*x` instead of `f = lambda x: 2*x` for more helpful stack traces.
+* Derive exceptions from Exception rather than BaseException unless catching it is almost always the wrong thing to do.
+* When designing and raising exceptions aim to answer the question "What went wrong?" rather than only indicating "A problem occurred."
+* In Python 2, use `raise ValueError('message')` instead of `raise ValueError, 'message'` (which is not legal in Python 3).
+* Use the bare `except:` clause only when printing/logging the traceback.
+* Use the form `except Exception as exc:` to bind the exception name.
+* Limit a `try` clause to a narrow range of code so it only doesn't bury totally unexpected exceptions.
+* Use a `with` statement or try/finally to ensure cleanup gets done. For a file-like object that that doesn't support the `with` statement, use `with contextlib.closing(urllib.urlopen("https://www.python.org/"))`.
+* In a subroutine, make either all or none of the `return` statements return an explicit value.
+* Use string methods instead of the string module. They're faster and have the same API as Unicode strings.
+* String .startswith() and .endswith() are less error prone than string slicing.
+* Use e.g. `isinstance(obj, int)` instead of `type(obj) is type(1)` to check an object's type. Use `isinstance(obj, basestring)` to accept both str and unicode.
+* Use `string.join()` rather than `+=` in a loop to combine strings. It takes linear rather than n^2 time.
+
+
+
+Items from Google's Python Style Guide
+======================================
+
+See https://google.github.io/styleguide/pyguide.html
+
+* Use pylint.
+* Import packages and modules only, not names from modules.
+* Use full pathnames to import a module; no relative imports to help prevent importing a package twice.
+* Avoid global variables.
+* Use the operator module e.g. `operator.mul` over `lambda x, y: x * y`. There's also `operator.itemgetter(*items)`, `operator.attrgetter(*attrs)`, and `operator.methodcaller(name[, args...])`.
+* Don't use mutable objects as default values in a function or method definition.
+* Use Python falsy tests for empty sequences and 0, e.g. `if sequence:` rather than `if len(sequence):` or `if len(sequence) > 0:`, but not for testing if a value is (not) `None`.
+* Avoid features such as metaclasses, access to bytecode, on-the-fly compilation, dynamic inheritance, object reparenting, import hacks, reflection, modification of system internals, etc. [at least without compelling reasons].
+* Use extra parentheses instead of backslash line continuation.
+* Don't use parentheses in return statements or conditional statements except for implied line continuation or tuples. [PyCharm recommends `return x, y` over `return (x, y)`.]
+* Write a doc string as a summary sentence, a blank line, then the rest.
+* A function must have a docstring, unless it's: not externally visible, short, and obvious. Explain what you need to know to call it.
+* Classes should have doc strings.
+* Don't put code at the top level that you don't want executed when the file is imported, unit tested, or pydoc'd.
+
+
+
+Other Style Recommendations
+===========================
+* It's common to write floating point literals like `1.0` or `0.1` rather than `1.` or `.1` for clarity, but NumPy uses `1.` and `0.1` so maybe we should follow suit.
