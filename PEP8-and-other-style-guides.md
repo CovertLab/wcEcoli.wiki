@@ -142,7 +142,7 @@ From Google's Python Style Guide
 
 See https://google.github.io/styleguide/pyguide.html
 
-* Use pylint.
+* Use pylint. [And/or PyCharm inspections.]
 * Import packages and modules only, not names from modules.
 * Use full pathnames to import a module; no relative imports to help prevent importing a package twice.
 * Avoid global variables.
@@ -159,6 +159,6 @@ See https://google.github.io/styleguide/pyguide.html
 
 
 
-Other Style Recommendations
-===========================
+Other Recommendations
+=====================
 * It's common to write floating point literals like `1.0` or `0.1` rather than `1.` or `.1` for clarity, but NumPy uses `1.` and `0.1` so I guess we should follow suit.
