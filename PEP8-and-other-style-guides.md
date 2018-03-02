@@ -1,4 +1,4 @@
-_I condensed the PEP8 and Google style guides here. Let's discuss which parts to adopt at a "flag day" or gradually. -- Jerry_
+_I condensed the PEP8 and Google style guides here. Let's discuss which parts to adopt at a "flag day" or gradually. Maybe attach_ 👍🏾, 👎🏾, and ❓ _annotations. -- Jerry_
 
 
 # PEP8
