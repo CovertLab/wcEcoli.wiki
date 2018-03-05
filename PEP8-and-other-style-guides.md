@@ -16,11 +16,15 @@ Main PEP8 Style Guidelines to decide on
   * `python -t sourcefile.py` to get warnings about code that illegally mixes tabs and spaces. Use -tt to make these be errors.
   * Using spaces is very common and avoids some tab/space bugs.
 
+  ❓ (Travis) - still on the fence about tabs vs spaces but am inclined to go with PEP8 style to help with consistency when code is shared.  I think using a properly configured editor should make the transition seamless but I wonder what other people are thinking.
+
 * Use ASCII text in Python 2; UTF-8 in Python 3. Otherwise the file needs an encoding declaration.
 
 * "Limit all lines to a maximum of 79 characters. Some teams use 99 characters. For flowing long blocks of text with fewer structural restrictions (docstrings or comments), the line length should be limited to 72 characters."
 
   [A standard line length aids editor window layout and diff displays, but bio simulations might have too many long names to aim for 79 characters. Personally I find it hard to stay within a hard limit but like to have a target. Why narrower lines for docstrings and comments? -- Jerry]
+
+  ❓ (Travis) - I find breaking up lines can make the code a little harder to read especially if we're already a couple indents deep and with long variable names we typically have.  Do we run into any issues with diff displays with our current code and what's the actual character limit before our diffs start having issues?  If we do set a limit, I would prefer 99 or more
 
 * Don't use implicit relative imports (e.g. `from Settings import Settings` where Settings is in the same directory) because it doesn't work in Python 3.x
 
@@ -29,6 +33,8 @@ Main PEP8 Style Guidelines to decide on
 * Put imports at the top of the file. Import separate modules on separate lines.
 
   Occasionally there are good reasons to break this rule, like `import pdb`.
+
+  👍🏾 (Travis) - I think this is good and there are a few places, particularly analysis plots, where we do a terrible job with this.  Makes it much easier to see dependencies at the top.  Also for analysis plots, there's typically a set of imports that we do for all (or nearly all) scripts - would it make sense to dump those all in a file and import that?  It might obscure things a bit but would make imports simpler.
 
 * Avoid wildcard imports (`from <module> import *`).
 
@@ -39,6 +45,8 @@ Main PEP8 Style Guidelines to decide on
 * Write docstrings for all public modules, functions, classes, and methods.
 
   This is a nice goal.
+
+  👍🏾 (Travis) - might be worth it to go back and try to add some for functions that already exist but this should essentially be required for any new pushes.
 
 * Comments that contradict the code are worse than no comments.
 
@@ -57,6 +65,8 @@ Other PEP8 Style Recommendations
           print(var_one)
 
   PyCharm is configurable but it implements this indentation style by default, and using the Refactor command to rename "long_function_name" will suitably adjust the indentation of the continuation lines.
+
+  ❓ (Travis) - I think the second is preferable because sometimes if we line up with the start of the parenthesis it limits the amount of space we have to work with and creates too many new lines.
 
 * Prefer to put a line break before a binary operator, but after is also OK.
 
