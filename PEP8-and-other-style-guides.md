@@ -26,6 +26,8 @@ Main PEP8 Style Guidelines to decide on
 
   ❓ (Travis) - I find breaking up lines can make the code a little harder to read especially if we're already a couple indents deep and with long variable names we typically have.  Do we run into any issues with diff displays with our current code and what's the actual character limit before our diffs start having issues?  If we do set a limit, I would prefer 99 or more
 
+  ❓ (Jerry) - I think the only problem with long lines is having to scroll horizontally in some views ([example unified diffs](https://github.com/CovertLab/wcEcoli/pull/106/files/1f3de709955033b48598a34f0961de1862041bb7?diff=unified)) and having to read auto-wrapped lines in other views ([example split diffs](https://github.com/CovertLab/wcEcoli/pull/106/files/1f3de709955033b48598a34f0961de1862041bb7?diff=split)). Very minor problems. If the people editing a codebase aim for wildly different line lengths, that might be annoying.
+
 * Don't use implicit relative imports (e.g. `from Settings import Settings` where Settings is in the same directory) because it doesn't work in Python 3.x
 
   So use `from .Settings import Settings` instead, or `from path.to.Settings import Settings`?
@@ -35,6 +37,8 @@ Main PEP8 Style Guidelines to decide on
   Occasionally there are good reasons to break this rule, like `import pdb`.
 
   👍🏾 (Travis) - I think this is good and there are a few places, particularly analysis plots, where we do a terrible job with this.  Makes it much easier to see dependencies at the top.  Also for analysis plots, there's typically a set of imports that we do for all (or nearly all) scripts - would it make sense to dump those all in a file and import that?  It might obscure things a bit but would make imports simpler.
+
+  (Jerry) - Lint/inspector tools might complain about relying on indirect imports except when importing a package where the `__init__.py` file imports all the modules in the package for you.
 
 * Avoid wildcard imports (`from <module> import *`).
 
