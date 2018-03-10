@@ -28,9 +28,14 @@ Main PEP8 Style Guidelines to decide on
 
   ❓ (Jerry) - I think the only problem with long lines is having to scroll horizontally in some views ([example unified diffs](https://github.com/CovertLab/wcEcoli/pull/106/files/1f3de709955033b48598a34f0961de1862041bb7?diff=unified)) and having to read auto-wrapped lines in other views ([example split diffs](https://github.com/CovertLab/wcEcoli/pull/106/files/1f3de709955033b48598a34f0961de1862041bb7?diff=split)). Very minor problems. If the people editing a codebase aim for wildly different line lengths, that might be annoying.
 
-* Don't use implicit relative imports (e.g. `from Settings import Settings` where Settings is in the same directory) because it doesn't work in Python 3.x
+* Don't use implicit relative imports (e.g. `import sibling` where `sibling` is in the same directory) because it doesn't work in Python 3.
 
-  So use `from .Settings import Settings` instead, or `from path.to.Settings import Settings`?
+  Instead use
+
+      import mypkg.sibling
+      from . import sibling
+      from path.to.mypkg import sibling
+      from .sibling import example
 
 * Put imports at the top of the file. Import separate modules on separate lines.
 
