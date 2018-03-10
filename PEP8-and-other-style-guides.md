@@ -78,6 +78,8 @@ Other PEP8 Style Recommendations
 
 * Prefer to put a line break before a binary operator, but after is also OK.
 
+* Two spaces before an inline comment, then `# `.
+
 * Two blank lines between top-level definitions, one blank line between method definitions. Other blank lines sparingly.
 
 * Import order: standard library imports, blank line, third party imports, blank line, local imports.
