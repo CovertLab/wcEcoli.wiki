@@ -32,7 +32,6 @@ Main PEP8 Style Guidelines to decide on
 
   Instead use
 
-      import mypkg.sibling
       from . import sibling
       from path.to.mypkg import sibling
       from .sibling import example
