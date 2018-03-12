@@ -170,12 +170,15 @@ Programming tips:
 * Limit a `try` clause to a narrow range of code so it only doesn't bury totally unexpected exceptions.
 * Use a `with` statement or try/finally to ensure cleanup gets done. For a file-like object that that doesn't support the `with` statement, use `with contextlib.closing(urllib.urlopen("https://www.python.org/")):`.
 * In a subroutine, make either all or none of the `return` statements return an explicit value.
+
   👍🏾 (John) - I would go even stronger than this, and say that the return 'signature' should always be the same.  If the result needs to vary, use either a dictionary or an object (i.e. a `namedtuple`).  Further any sort of failure should raise an explicit exception.
 
 * Use string methods instead of the string module. They're faster and have the same API as Unicode strings.
 * String `.startswith()` and `.endswith()` are less error prone than string slicing.
 * Use e.g. `isinstance(obj, int)` instead of `type(obj) is type(1)` to check an object's type. Use `isinstance(obj, basestring)` to accept both str and unicode.
+
   👍🏾 (John) - I'd like to generally avoid type-checking except to catch common errors.  To me, type-checking indicates that you should write a different function for the distinct input patterns.
+
 * Use `a_string.join()` rather than looping over `a_string += stuff` to combine strings. It takes linear rather than n^2 time.
 
 
@@ -195,7 +198,9 @@ See https://google.github.io/styleguide/pyguide.html
 * Avoid features such as metaclasses, access to bytecode, on-the-fly compilation, dynamic inheritance, object reparenting, import hacks, reflection, modification of system internals, etc. [at least without compelling reasons].
 * Use extra parentheses instead of backslash line continuation.
 * Don't use parentheses in return statements or conditional statements except for implied line continuation or tuples. [PyCharm recommends `return x, y` over `return (x, y)`.]
+
   👎🏾 (John) - I personally have started using the latter since the output of the function will be a tuple, and the parentheses make that explicit.  I also *always* use parentheses when tuple unpacking.
+
 * Write a doc string as a summary sentence, a blank line, then the rest.
 * A function must have a docstring, unless it's: not externally visible, short, and obvious. Explain what you need to know to call it.
 * Classes should have doc strings.
@@ -206,5 +211,7 @@ See https://google.github.io/styleguide/pyguide.html
 Other Recommendations
 =====================
 * It's common to write floating point literals like `1.0` or `0.1` rather than `1.` or `.1` for clarity, but NumPy uses `1.` and `0.1` so I guess we should follow suit.
+
   👍🏾 (John) - I strongly prefer 1.0 and 0.1; dangling periods look strange.
+
 * (John) - `from __future__ import division` at the top of every file regardless of whether or not it is doing any division.  This is an extremely common (and typically silent) error to hit in Python 2.  Likewise, `//` for explicit integer division.  There are probably other `__future__` features we should consider to facilitate an eventual Python 3 transition, e.g. the `print()` function in place of the `print` statement.
