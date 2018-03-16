@@ -12,7 +12,7 @@ array = np.array([[0, 1], [2, 3]])
 for col in array.T: # transpose the array to iterate over the new highest dimension (the columns of the old array)
     # do something with the column
 ```
-This is because the data of a single row is continuous in memory; transposing an array just changes how the array is interpreted rather than creating a new array.  There are ways to change the memory order, and the rules can be complicated for higher-dimension arrays.  Generally you are best off transposing and then copying the array if you need to iterate over columns:
+This is because the data of a single row is contiguous in memory; transposing an array just changes how the array is interpreted rather than creating a new array.  There are ways to change the memory order, and the rules can be complicated for higher-dimension arrays.  Generally you are best off transposing and then copying the array if you need to iterate over columns:
 ```python
 array = np.array([[0, 1], [2, 3]])
 for col in array.T.copy(): 
