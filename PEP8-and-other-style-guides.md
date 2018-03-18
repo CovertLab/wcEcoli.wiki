@@ -1,15 +1,16 @@
-_I condensed the PEP8 and Google style guides here. Let's discuss which parts to adopt at a "flag day" or gradually. Maybe attach_ 👍🏾, 👎🏾, and ❓ _annotations. -- Jerry_
+_I condensed the PEP8 and Google style guides here.
+Attach_ 👍🏾, 👎🏾, and ❓ _annotations. -- Jerry_
 
 
 # Style Guides
 
 * See https://www.python.org/dev/peps/pep-0008/
 * See [Google's Python style guide](https://google.github.io/styleguide/pyguide.html)
-* See our [March 12, 2018 meeting slides](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_224)
+* See our [March 12, 2018 meeting slides](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_224) with notes on the tradeoffs between alternatives.
 
 The point of style guides is to reduce the likelihood of some bugs, increase code readability and familiarity, and make it easier for programmers to collaborate and merge code. But don't overdo consistency.
 
-For each guideline, we can decide to:
+For each guideline, we could decide to:
 1. Set an expectation. Point it out in code reviews.
 2. Soft target. Don't sweat it in code reviews.
 3. Don't adopt it.
@@ -21,47 +22,36 @@ and we can plan to:
 
 Main PEP8 Style Guidelines to decide on
 ---------------------------------------
-* Use 4 spaces per indentation level. Tabs should be used solely to remain consistent with code that is already indented with tabs.
+**Decisions:**
+* 👍🏾Stick with TABs in this project.
+  * Set your editor's TAB stops to 4 spaces.
+  * Python assumes TAB stops are at 8 spaces unless told otherwise.
   * Python 3 disallows mixing the use of tab and space indentation.
-  * I turned off PyCharm's warning about tabs for the wcEcoli project. It still warns about mixed tabs and spaces.
-  * `python -t sourcefile.py` to get warnings about code that illegally mixes tabs and spaces. Use -tt to make these be errors.
-  * Using spaces is very common and avoids some tab/space bugs.
-
-  ❓ (Travis) - still on the fence about tabs vs spaces but am inclined to go with PEP8 style to help with consistency when code is shared.  I think using a properly configured editor should make the transition seamless but I wonder what other people are thinking.
-
-  👍🏾 (John) - Agree with Travis.  My main point of friction is that some editors interpret 'tab' as four spaces, but don't always delete the four spaces on 'backspace'.
+  * Set a nightly build script or a check-in script to flag SPACE indentation. It could use `python -t sourcefile.py` or (better yet) tabnanny.
+  * (PEP8 recommends 4 spaces per indentation level but that's really for _shared code_.)
 
 * Use ASCII text in Python 2; UTF-8 in Python 3. Otherwise the file needs an encoding declaration.
 
-* "Limit all lines to a maximum of 79 characters. Some teams use 99 characters. For flowing long blocks of text with fewer structural restrictions (docstrings or comments), the line length should be limited to 72 characters."
+* 👍🏾The line length soft target is 79 columns; harder target at 99 columns; no hard limit. The same limit for comments and docstrings.
+  * A standard line length aids editor window layout and diff displays, but bio simulations might have many long names. It's annoying to stay within a hard limit but very useful to have a shared target.
+  * (PEP8 recommends 79 columns, but 72 for comments and docstrings.)
 
-  [A standard line length aids editor window layout and diff displays, but bio simulations might have too many long names to aim for 79 characters. Personally I find it hard to stay within a hard limit but like to have a target. Why narrower lines for docstrings and comments? -- Jerry]
-
-  ❓ (Travis) - I find breaking up lines can make the code a little harder to read especially if we're already a couple indents deep and with long variable names we typically have.  Do we run into any issues with diff displays with our current code and what's the actual character limit before our diffs start having issues?  If we do set a limit, I would prefer 99 or more
-
-  ❓ (Jerry) - I think the only problem with long lines is having to scroll horizontally in some views ([example unified diffs](https://github.com/CovertLab/wcEcoli/pull/106/files/1f3de709955033b48598a34f0961de1862041bb7?diff=unified)) and having to read auto-wrapped lines in other views ([example split diffs](https://github.com/CovertLab/wcEcoli/pull/106/files/1f3de709955033b48598a34f0961de1862041bb7?diff=split)). Very minor problems. If the people editing a codebase aim for wildly different line lengths, that might be annoying.
-
-  ❓ (John) - Agree that the 72 character thing is confusing, I've been trying it for a while and I don't see the benefit.  I've used 79 characters as a soft limit for a long time and I like it, but I'm OK with 99 characters.
-
-* Don't use implicit relative imports (e.g. `import sibling` where `sibling` is in the same directory) because it doesn't work in Python 3.
+* 👍🏾Don't use implicit relative imports (e.g. `import sibling` where `sibling` is in the same directory) because it can import the wrong file (e.g. `import random`), it can import the same module twice (really?), and it doesn't work in Python 3.
 
   Instead use
 
+      from __future__ import absolute_import  # prevents implicit relative imports
       from . import sibling
       from path.to.mypkg import sibling
       from .sibling import example
 
-* Put imports at the top of the file. Import separate modules on separate lines.
+* 👍🏾Put imports at the top of the file. Import separate modules on separate lines.
 
   Occasionally there are good reasons to break this rule, like `import pdb`.
 
-  👍🏾 (Travis) - I think this is good and there are a few places, particularly analysis plots, where we do a terrible job with this.  Makes it much easier to see dependencies at the top.  Also for analysis plots, there's typically a set of imports that we do for all (or nearly all) scripts - would it make sense to dump those all in a file and import that?  It might obscure things a bit but would make imports simpler.
+  Plan to fix cases like analysis plots that have imports nested within classes or functions.
 
-  (Jerry) - Lint/inspector tools might complain about relying on indirect imports except when importing a package where the `__init__.py` file imports all the modules in the package for you.
-
-  👍🏾 (John) - A standard namespace for analysis scripts sounds great.  Caveat, I always confuse myself when trying to use `__init__.py` files.
-
-* Avoid wildcard imports (`from <module> import *`).
+* Avoid wildcard imports (`from <module> import *`). In any case, never `import *` within a class or a function; that generates slow code and it doesn't work in Python 3.
 
 * Use `if x is None:` or `if x is not None:` rather than `==` or `!=`, and likewise for other singletons like enum values (see pip enum34). It states a simpler aim. It's faster, esp. if it avoids calling a custom `__eq__()` method, and it might avoid exceptions or incorrect results in `__eq__(None)`.
 
