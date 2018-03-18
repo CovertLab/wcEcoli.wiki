@@ -26,7 +26,10 @@ and we can plan to:
   * Set your editor's TAB stops to 4 spaces.
   * Python assumes TAB stops are at 8 spaces unless told otherwise.
   * Python 3 disallows mixing the use of tab and space indentation.
-  * Set a nightly build script or a check-in script to flag SPACE indentation. It could use `python -t sourcefile.py` or (better yet) tabnanny.
+  * Set a nightly build script or a check-in script to flag SPACE indentation. It could use `python -t sourcefile.py`, or `tabnanny` which is less lenient but still allows mixtures that Python allows, or just search for any SPACE in indentation (although it's normal to use TABs followed by some SPACEs, esp. for odd indentation to line up with a `(` or for half-TAB indentation when tab stops are 8 spaces):
+
+        find . -name "*.py" -o -name "*.pyx" -print0 | xargs -0 grep '^\s* '
+
   * (PEP8 recommends 4 spaces per indentation level but that's primarily for _shared code_.)
 
 * Use ASCII text in Python 2; UTF-8 in Python 3. Otherwise the file needs an encoding declaration.
@@ -34,6 +37,9 @@ and we can plan to:
 * 👍🏾The **line length** soft target is 79 columns; harder target at 99 columns; no hard limit. The same limit for comments and docstrings.
   * A standard line length aids editor window layout and diff displays, but bio simulations might have many long names. It's annoying to stay within a hard limit but very useful to have a shared target.
   * (PEP8 recommends 79 columns, but 72 for comments and docstrings.)
+  * A shell script to check for very long lines in source files:
+
+        find . -name '*.py' -exec awk '{ if (length($0) > max) max = length($0) } END { if (max > 199) print max, FILENAME }' {} \;
 
 * 👍🏾Don't use implicit relative imports (e.g. `import sibling` where `sibling` is in the same directory) because it can import the wrong file (e.g. `import random`), it can import the same module twice (really?), and it doesn't work in Python 3.
 
