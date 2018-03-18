@@ -20,10 +20,11 @@ and we can plan to:
 2. Plan to change existing code gradually or rapidly.
 
 
-Main PEP8 Style Guidelines to decide on
----------------------------------------
-**Decisions:**
-* 👍🏾Stick with TABs in this project.
+PEP8 Style Guidelines
+---------------------
+### Decisions
+
+* 👍🏾**Indentation:** Stick with TABs in this project.
   * Set your editor's TAB stops to 4 spaces.
   * Python assumes TAB stops are at 8 spaces unless told otherwise.
   * Python 3 disallows mixing the use of tab and space indentation.
@@ -32,34 +33,35 @@ Main PEP8 Style Guidelines to decide on
 
 * Use ASCII text in Python 2; UTF-8 in Python 3. Otherwise the file needs an encoding declaration.
 
-* 👍🏾The line length soft target is 79 columns; harder target at 99 columns; no hard limit. The same limit for comments and docstrings.
+* 👍🏾The **line length** soft target is 79 columns; harder target at 99 columns; no hard limit. The same limit for comments and docstrings.
   * A standard line length aids editor window layout and diff displays, but bio simulations might have many long names. It's annoying to stay within a hard limit but very useful to have a shared target.
   * (PEP8 recommends 79 columns, but 72 for comments and docstrings.)
 
 * 👍🏾Don't use implicit relative imports (e.g. `import sibling` where `sibling` is in the same directory) because it can import the wrong file (e.g. `import random`), it can import the same module twice (really?), and it doesn't work in Python 3.
 
-  Instead use
+  Instead use absolute imports (preferred) or explicit relative imports:
 
       from __future__ import absolute_import  # prevents implicit relative imports
       from . import sibling
       from path.to.mypkg import sibling
       from .sibling import example
 
-* 👍🏾Put imports at the top of the file. Import separate modules on separate lines.
+* 👍🏾Put **imports at the top of the file.**
 
   Occasionally there are good reasons to break this rule, like `import pdb`.
 
   Plan to fix cases like analysis plots that have imports nested within classes or functions.
 
-* Avoid wildcard imports (`from <module> import *`). In any case, never `import *` within a class or a function; that generates slow code and it doesn't work in Python 3.
+* 👍🏾Import separate modules on separate lines.
+
+* 👍🏾**Avoid wildcard imports** (`from <module> import *`).
+  * In any case, never `import *` within a class or a function. That generates slow code and it doesn't work in Python 3.
 
 * Use `if x is None:` or `if x is not None:` rather than `==` or `!=`, and likewise for other singletons like enum values (see pip enum34). It states a simpler aim. It's faster, esp. if it avoids calling a custom `__eq__()` method, and it might avoid exceptions or incorrect results in `__eq__(None)`.
 
-* Prefer to use Python's implied line continuation inside parentheses, brackets and braces over a backslash for line continuation.
+* 👍🏾Prefer to use Python's **implied line continuation** inside parentheses, brackets and braces over a backslash for line continuation.
 
-  👍🏾 (John) - 100% agree.
-
-* Write docstrings for all public modules, functions, classes, and methods.
+* Write **docstrings** for all public modules, functions, classes, and methods.
 
   This is a nice goal.
 
@@ -70,17 +72,25 @@ Main PEP8 Style Guidelines to decide on
 * Comments that contradict the code are worse than no comments.
 
 
-Other PEP8 Style Recommendations
---------------------------------
-* Recommendations for continuation indentation:
+* 👍🏾 **Line continuation**
+
+  PEP8 alternative:
 
       foo = long_function_name(var_one, var_two,
                                var_three, var_four)
-  or
+  preferred:
 
       def long_function_name(
               var_one, var_two, var_three,
               var_four):
+          print(var_one)
+
+  preferred:
+
+      def long_function_name(
+              var_one, var_two, var_three,
+              var_four
+              ):
           print(var_one)
 
   PyCharm is configurable but it implements this indentation style by default, and using the Refactor command to rename "long_function_name" will suitably adjust the indentation of the continuation lines.
@@ -91,17 +101,15 @@ Other PEP8 Style Recommendations
 
 * Prefer to put a line break before a binary operator, but after is also OK.
 
-* Two spaces before an inline comment, then `# `.
+* 👍🏾 Put at least one space before an inline comment, then `#␣` (one space after the `#`).
 
-  ❓ (John) - I don't quite get the logic on this one, except that without code formatting a `#` with one space on each side would look like an operator.  Inline comments are already so hard to fit on a line that adding one more character sounds irritating.
+  ❓ (John) - I don't quite get the logic on this one [two spaces before the `#`], except that without code formatting a `#` with one space on each side would look like an operator.  Inline comments are already so hard to fit on a line that adding one more character sounds irritating.
 
 * Two blank lines between top-level definitions, one blank line between method definitions. Other blank lines sparingly.
 
   ❓ (John) - I'm pretty aggressive with whitespace, it helps me with readability.
 
 * Import order: standard library imports, blank line, third party imports, blank line, local imports.
-
-* Prefer absolute to relative imports. [The Google style guide says never use relative imports.]
 
 * Order:
 
