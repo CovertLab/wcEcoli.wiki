@@ -1,11 +1,22 @@
 _I condensed the PEP8 and Google style guides here. Let's discuss which parts to adopt at a "flag day" or gradually. Maybe attach_ 👍🏾, 👎🏾, and ❓ _annotations. -- Jerry_
 
 
-# PEP8
+# Style Guides
 
-See https://www.python.org/dev/peps/pep-0008/
+* See https://www.python.org/dev/peps/pep-0008/
+* See [Google's Python style guide](https://google.github.io/styleguide/pyguide.html)
+* See our [March 12, 2018 meeting slides](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_224)
 
-The point of style guides is to increase code readability, reduce the likelihood of some bugs, and make it easier for programmers to collaborate and merge code. But don't overdo consistency.
+The point of style guides is to reduce the likelihood of some bugs, increase code readability and familiarity, and make it easier for programmers to collaborate and merge code. But don't overdo consistency.
+
+For each guideline, we can decide to:
+1. Set an expectation. Point it out in code reviews.
+2. Soft target. Don't sweat it in code reviews.
+3. Don't adopt it.
+
+and we can plan to:
+1. Adopt it for new code.
+2. Plan to change existing code gradually or rapidly.
 
 
 Main PEP8 Style Guidelines to decide on
