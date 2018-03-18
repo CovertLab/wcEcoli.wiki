@@ -1,4 +1,4 @@
-_I condensed the PEP8 and Google style guides here.
+_I condensed the PEP8 and Google style guides here, along with our decisions.
 Attach_ 👍🏾, 👎🏾, and ❓ _annotations. -- Jerry_
 
 
@@ -20,16 +20,14 @@ and we can plan to:
 2. Plan to change existing code gradually or rapidly.
 
 
-PEP8 Style Guidelines
----------------------
-### Decisions
+## PEP8 Style Guidelines -- with a few adjustments
 
 * 👍🏾**Indentation:** Stick with TABs in this project.
   * Set your editor's TAB stops to 4 spaces.
   * Python assumes TAB stops are at 8 spaces unless told otherwise.
   * Python 3 disallows mixing the use of tab and space indentation.
   * Set a nightly build script or a check-in script to flag SPACE indentation. It could use `python -t sourcefile.py` or (better yet) tabnanny.
-  * (PEP8 recommends 4 spaces per indentation level but that's really for _shared code_.)
+  * (PEP8 recommends 4 spaces per indentation level but that's primarily for _shared code_.)
 
 * Use ASCII text in Python 2; UTF-8 in Python 3. Otherwise the file needs an encoding declaration.
 
@@ -55,7 +53,7 @@ PEP8 Style Guidelines
 * 👍🏾Import separate modules on separate lines.
 
 * 👍🏾**Avoid wildcard imports** (`from <module> import *`).
-  * In any case, never `import *` within a class or a function. That generates slow code and it doesn't work in Python 3.
+  * Never `import *` within a class or a function. That generates slow code and it won't compile in Python 3.
 
 * Use `if x is None:` or `if x is not None:` rather than `==` or `!=`, and likewise for other singletons like enum values (see pip enum34). It states a simpler aim. It's faster, esp. if it avoids calling a custom `__eq__()` method, and it might avoid exceptions or incorrect results in `__eq__(None)`.
 
@@ -101,7 +99,7 @@ PEP8 Style Guidelines
 
 * Prefer to put a line break before a binary operator, but after is also OK.
 
-* 👍🏾 Put at least one space before an inline comment, then `#␣` (one space after the `#`).
+* 👍🏾 Put at least one space before an inline comment, then `#␣` (that's one space after the `#`).
 
   ❓ (John) - I don't quite get the logic on this one [two spaces before the `#`], except that without code formatting a `#` with one space on each side would look like an operator.  Inline comments are already so hard to fit on a line that adding one more character sounds irritating.
 
@@ -119,26 +117,42 @@ PEP8 Style Guidelines
       imports
       code
 
-* `"""Doc strings in triple quotes."""` whether it's one line or many. The `"""` that ends a multiline docstring should be on a line by itself.
+* `"""Doc strings in triple quotes."""` whether it's one line or many; whether `"""` or `'''`. The `"""` that ends a multiline docstring should be on a line by itself.
 
-* Spacing like this (see the PEP8 doc for explanation):
+* 👍🏾 Spacing like this (see the PEP8 doc for more info):
 
+      # Put no spaces immediately within `()`, `[]`, or `{}`.
       spam(ham[1], {eggs: 2, salsa: 10})
-      foo = (0,)
-      if x == 4: print x, y; x, y = y, x  # but multiple statements on the same line are generally discouraged
+      
+      # Put a space between `,` `;` or `:` and any following item.
+      demo = (0,) + (2, 3)
+      if x == 4:
+          print x, y; x, y = y, x
+      
+      # Put no space in a simple slice expression, but parentheses to clarify complicated slice precedence
+      # or construct a slice object or put subexpressions into variables.
       ham[1:9], ham[1:9:3], ham[:9:3], ham[1::3], ham[1:9:]
-      ham[lower+offset : upper+offset]
+      ham[(lower+offset):(upper+offset)]
+      
+      # Put no space in function application or object indexing.
       spam(1) < spam(2)
       dct['key'] += lst[index]
+      
+      # Don't line up the `=` on multiple lines of assignment statements.
       x = 1
       long_variable = (3, 10)
+      
+      # Spaces around keyword `=` are OK, unlike in PEP8, which recommends them only
+      # when there's a Python 3 parameter annotation.
       c = magic(real=1.0, imag=10.5)
-      def munge(input: AnyStr, sep: AnyStr = None, limit=1000): ...  # Space around keyword arg `=` when there's an annotation.
+      c = magic(real = 1.0, imag = 10.5)
+      def munge(input: AnyStr, sep: AnyStr = None, limit=1000): ...
+      
+      # Use spaces or parentheses to help convey precedence.
+      # Put zero or one space on both sides of a binary operator (except indentation).
       hypot2 = x*x + y*y
 
   Avoid trailing whitespace. A backslash followed by a space and a newline does not count as a line continuation marker.
-
-  Consider whitespace around the lower priority operators. Put zero or one space on both sides of a binary operator (ignoring indentation).
 
   ❓ (John) - I prefer more spaces to less.  As with line-breaks I tend to use white space to group ideas together, so smaller ideas in a larger expression will sometimes get no spaces.  I don't think I will ever become accustomed to having no spaces around keyword arguments.
 
@@ -148,17 +162,33 @@ PEP8 Style Guidelines
 
 * Comments should be complete sentences. The first word should be capitalized unless it's an identifier that begins with a lower case letter.
 
-* `ClassName, __mangled_class_attribute_name, decorator_name, ExceptionName (usually ends with "Error"), function_name, function_parameter_name, GLOBAL_CONSTANT_NAME, global_var_name, instance_var_name, _internal_name, local_var_name, method_name, module_name, package` (underscores are discouraged).
-    * Public names follow conventions for usage rather than implementation.
-    * `yield_` with a trailing "_" to avoid conflicting with a Python keyword.
+* Style **names** like this:
+
+      ClassName
+      ExceptionName # usually ends with "Error"
+      
+      GLOBAL_CONSTANT_NAME
+      
+      function_name, method_name
+      decorator_name
+      
+      local_var_name, global_var_name, instance_var_name, function_parameter_name
+      camelCase  # OK to match the existing style
+      
+      __mangled_class_attribute_name
+      _internal_name
+      
+      module_name
+      package  # underscores are discouraged
+
+    * Public names (like a class used as a decorator) follow conventions for usage rather than implementation.
+    * Use a trailing "_" to avoid conflicting with a Python keyword like `yield_`, `complex_`, and `max_`.
     * Don't invent `__double_leading_and_trailing_underscore__` special names.
     * Always use `self` for the first argument of an instance method and `cls` for the first argument of a class method.
-    * Maybe use the function_name convention for a class that's primarily used as a callable, e.g. a decorator.
     * Don't use `l`, `O`, or `I` for single character variable names.
-    * `mixedCase` variables only where that's already the prevailing style.
-    * Should we make exceptions for scientific conventions like `Kcat` and math conventions like matrix `M`?
-        * John: In favor of the naming conventions. `k_cat` or even better `catalytic_rate`, and any name is better than a single letter.
+    * Don't make exceptions for scientific conventions like `Kcat` and math conventions like matrix `M`, and any name is better than a single letter.
     * Avoid using properties for expensive operations. The attribute notation suggests it's cheap.
+    * Use the verb to distinguish methods like `get_value()` from `compute_value()`.
 
 * Documented interfaces are considered public, unless the documentation says they're provisional or internal. Undocumented interfaces are assumed to be internal.
 
@@ -178,22 +208,20 @@ Programming tips:
 * Use the form `except Exception as exc:` to bind the exception name.
 * Limit a `try` clause to a narrow range of code so it only doesn't bury totally unexpected exceptions.
 * Use a `with` statement or try/finally to ensure cleanup gets done. For a file-like object that that doesn't support the `with` statement, use `with contextlib.closing(urllib.urlopen("https://www.python.org/")):`.
-* In a subroutine, make either all or none of the `return` statements return an explicit value.
-
-  👍🏾 (John) - I would go even stronger than this, and say that the return 'signature' should always be the same.  If the result needs to vary, use either a dictionary or an object (i.e. a `namedtuple`).  Further any sort of failure should raise an explicit exception.
+* In a function, make either all or none of the `return` statements return an explicit value.
+  * 👍🏾 Furthermore, have a consistent return type. Make a class instance, tuple, `namedtuple`, or dictionary to handle a union of different cases.
+  * 👍🏾 Any sort of failure should raise an explicit exception.
 
 * Use string methods instead of the string module. They're faster and have the same API as Unicode strings.
 * String `.startswith()` and `.endswith()` are less error prone than string slicing.
 * Use e.g. `isinstance(obj, int)` instead of `type(obj) is type(1)` to check an object's type. Use `isinstance(obj, basestring)` to accept both str and unicode.
-
-  👍🏾 (John) - I'd like to generally avoid type-checking except to catch common errors.  To me, type-checking indicates that you should write a different function for the distinct input patterns.
+  * 👍🏾 Better yet, avoid checking types except to catch common errors. It's cleaner to call different function for distinct input patterns or use O-O dispatch.
 
 * Use `a_string.join()` rather than looping over `a_string += stuff` to combine strings. It takes linear rather than n^2 time.
 
 
 
-From Google's Python Style Guide
-================================
+## From Google's Python Style Guide
 
 See https://google.github.io/styleguide/pyguide.html
 
@@ -206,7 +234,9 @@ See https://google.github.io/styleguide/pyguide.html
 * Use Python falsy tests for empty sequences and 0, e.g. `if sequence:` rather than `if len(sequence):` or `if len(sequence) > 0:`, but not for testing if a value is (not) `None`.
 * Avoid features such as metaclasses, access to bytecode, on-the-fly compilation, dynamic inheritance, object reparenting, import hacks, reflection, modification of system internals, etc. [at least without compelling reasons].
 * Use extra parentheses instead of backslash line continuation.
-* Don't use parentheses in return statements or conditional statements except for implied line continuation or tuples. [PyCharm recommends `return x, y` over `return (x, y)`.]
+* Don't use parentheses in return statements or conditional statements except for implied line continuation or tuples.
+  * 👍🏾 Prefer explicit tuple parentheses, definitely for 1-element tuples. `(x,) = func()` not `x, = func()`. `for (i, x) in enumerate(...):`.
+  * [PyCharm recommends `return x, y` over `return (x, y)`.]
 
   👎🏾 (John) - I personally have started using the latter since the output of the function will be a tuple, and the parentheses make that explicit.  I also *always* use parentheses when tuple unpacking.
 
@@ -217,10 +247,13 @@ See https://google.github.io/styleguide/pyguide.html
 
 
 
-Other Recommendations
-=====================
+## Other Recommendations
+
 * It's common to write floating point literals like `1.0` or `0.1` rather than `1.` or `.1` for clarity, but NumPy uses `1.` and `0.1` so I guess we should follow suit.
 
   👍🏾 (John) - I strongly prefer 1.0 and 0.1; dangling periods look strange.
 
-* (John) - `from __future__ import division` at the top of every file regardless of whether or not it is doing any division.  This is an extremely common (and typically silent) error to hit in Python 2.  Likewise, `//` for explicit integer division.  There are probably other `__future__` features we should consider to facilitate an eventual Python 3 transition, e.g. the `print()` function in place of the `print` statement.
+* 👍🏾 Adopt `from __future__ import division` at the top of every file regardless of whether or not it is doing any division.  This is an extremely common (and typically silent) error to hit in Python 2. Use `//` for explicit integer division.
+  * 👍🏾 Adopt `from __future__ import absolute_import`.
+  * Sooner or later, adopt `from __future__ import print_function`.
+  * These will help facilitate an eventual Python 3 transition.
