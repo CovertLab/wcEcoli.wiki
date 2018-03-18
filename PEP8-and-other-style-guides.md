@@ -232,6 +232,7 @@ See https://google.github.io/styleguide/pyguide.html
 * Use the operator module e.g. `operator.mul` over `lambda x, y: x * y`. There's also `operator.itemgetter(*items)`, `operator.attrgetter(*attrs)`, and `operator.methodcaller(name[, args...])`.
 * Don't use mutable objects as default values in a function or method definition.
 * Use Python falsy tests for empty sequences and 0, e.g. `if sequence:` rather than `if len(sequence):` or `if len(sequence) > 0:`, but not for testing if a value is (not) `None`.
+  * But don't write `if value:` to test for a non-empty string. That can be confusing.
 * Avoid features such as metaclasses, access to bytecode, on-the-fly compilation, dynamic inheritance, object reparenting, import hacks, reflection, modification of system internals, etc. [at least without compelling reasons].
 * Use extra parentheses instead of backslash line continuation.
 * Don't use parentheses in return statements or conditional statements except for implied line continuation or tuples.
