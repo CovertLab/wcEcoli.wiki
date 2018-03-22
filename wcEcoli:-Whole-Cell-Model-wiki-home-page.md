@@ -1,1 +1,1 @@
-[PEP8 and other style guides](PEP8-and-other-style-guides).
+[wcEcoli Python style guide](wcEcoli-Python-style-guide).
