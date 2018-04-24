@@ -1,6 +1,7 @@
 Welcome to the wcEcoli wiki!
 
 See:
+* [Development tips](development-tips).
 * [.bash_profile and pyenv shims vs. Sherlock 2.0 transition](https://github.com/CovertLab/wcEcoli/issues/98) on how to set up your `.bash_profile` so logging into Sherlock 2.0 won't break the `pyenv` shims.
 * [Notes on archiving and deleting stale git branches](https://github.com/CovertLab/wcEcoli/issues/112#issuecomment-373958095).
 * [NumPy optimization tips](NumPy-optimization-tips) and [Int/float NumPy performance](https://github.com/CovertLab/wcEcoli/issues/100).
