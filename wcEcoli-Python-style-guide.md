@@ -4,11 +4,11 @@ Attach_ 👍🏾, 👎🏾, and ❓ _annotations. -- Jerry_
 
 # Style Guides
 
+Style guides make recommendations among programming alternatives like imports, docstrings, names, and formatting. The point is to reduce the likelihood of some bugs, increase code readability and familiarity, and make it easier for programmers to collaborate and merge code. But don't overdo consistency.
+
 * See https://www.python.org/dev/peps/pep-0008/
 * See [Google's Python style guide](https://google.github.io/styleguide/pyguide.html)
 * See our [March 12, 2018 meeting slides](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_55) with notes on the tradeoffs between alternatives.
-
-Style guides make recommendations among programming alternatives like imports, docstrings, names, and formatting. The point is to reduce the likelihood of some bugs, increase code readability and familiarity, and make it easier for programmers to collaborate and merge code. But don't overdo consistency.
 
 For each guideline, we could decide to:
 1. Set an expectation. Point it out in code reviews.
