@@ -9,7 +9,7 @@ There will be many such feature branches in progress at a time.
 
 Sometimes it makes sense to continue adding to the feature branch, but it's good to delete it when you stop working on it to reduce the number of stale branches.
 
-A _"development branch"_ is just a term for a feature branch that's shared by multiple developers.
+A _"development branch"_ is a term for a feature branch that's shared by multiple developers, maybe holding a larger set of changes being staged for merging into master.
 
 
 # Release branches
