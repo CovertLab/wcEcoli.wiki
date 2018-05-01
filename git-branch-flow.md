@@ -7,13 +7,19 @@ For most work, make a task-specific _"feature branch"_ or _"bugfix branch"_, mak
 
 There will be many such feature branches in progress at a time.
 
-Sometimes it makes sense to continue adding to the feature branch, but it's good to delete it when you stop working on it to reduce the number of stale branches.
+Sometimes it makes sense to continue adding to the feature branch after the Pull Request, but it's useful to delete it when you stop working on it to reduce the number of stale branches.
 
-A _"development branch"_ is a term for a feature branch that's shared by multiple developers, maybe holding a larger set of changes being staged for merging into master.
+A _"development branch"_ is a term for a feature branch that may be shared by multiple developers and may hold a larger set of changes being staged for merging into master.
 
 
 # Release branches
 
-A _"release branch"_ is used to prepare and make a public release. After branching from "master", you might merge in select bug fixes. After making the release, you might cherry-pick specific bug fixes to make a bug-fix release.
+A _"release branch"_ is used to prepare and make a public release. After branching it from "master", you might merge in select bug fixes. After doing the release, you might cherry-pick a specific bug fix to do a bug-fix release.
 
 ![Release branch](https://user-images.githubusercontent.com/1043120/39462196-9efb4296-4cc4-11e8-95e7-5244fa7f0d6c.png)
+
+This diagram also shows a _tag_ on each release.
+
+# Deleting old branches
+
+See [this note in Issue #112, Removing my stale branches](https://github.com/CovertLab/wcEcoli/issues/112#issuecomment-373958095) about tagging and deleting stale branches. One can always go back to a tag (or any findable git commit) and make a branch from there if needed.
