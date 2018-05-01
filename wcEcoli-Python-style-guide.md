@@ -225,7 +225,7 @@ Programming tips:
 * Use e.g. `isinstance(obj, int)` instead of `type(obj) is type(1)` to check an object's type. Use `isinstance(obj, basestring)` to accept both str and unicode.
   * 👍🏾 Better yet, avoid checking types except to catch common errors. It's cleaner to call different function for distinct input patterns or use O-O dispatch.
 
-* Use `a_string.join()` rather than looping over `a_string += stuff` to combine strings. It takes linear rather than n^2 time.
+* Use `' '.join()` rather than looping over `a_string += stuff` to combine strings. It takes linear time rather than O(_n_^2) time.
 
 
 
