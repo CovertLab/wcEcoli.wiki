@@ -1,1 +1,0 @@
-[wcEcoli Python style guide](wcEcoli-Python-style-guide).
