@@ -14,7 +14,7 @@ A _"development branch"_ is a term for a feature branch that may be shared by mu
 
 # Release branches
 
-A _"release branch"_ is used to prepare and make a public release. After branching it from "master", you might merge in select bug fixes. After doing the release, you might cherry-pick a specific bug fix to do a bug-fix release.
+A _"release branch"_ is used to prepare and make a public release. After branching it from "master", you might merge in select bug fixes. After making the release, you might cherry-pick a specific bug fix to make a bug-fix release.
 
 ![Release branch](https://user-images.githubusercontent.com/1043120/39462196-9efb4296-4cc4-11e8-95e7-5244fa7f0d6c.png)
 
