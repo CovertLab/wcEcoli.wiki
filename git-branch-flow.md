@@ -11,6 +11,13 @@ Sometimes it makes sense to continue adding to the feature branch after the Pull
 
 A _"development branch"_ is a term for a feature branch that may be shared by multiple developers and may hold a larger set of changes being staged for merging into master.
 
+## Pull Requests
+
+Here's a diagram from GitHub with a bit more detail on the elements of a Pull Request:
+![Pull Request](https://user-images.githubusercontent.com/1043120/39462842-2f479058-4cc9-11e8-88b3-c0efce56b80b.png)
+
+Note that when merging a Pull Request, GitHub has an option to squash all of its commits together when doing the merge. After merging, it has an option to delete the branch on GitHub. (You'll still have a local copy to delete.)
+
 
 # Release branches
 
