@@ -7,7 +7,7 @@ For most work, make a task-specific _"feature branch"_ or _"bugfix branch"_, mak
 
 There will be many such feature branches in progress at a time.
 
-Sometimes it makes sense to continue adding to the feature branch after the Pull Request, but it's useful to delete it when you stop working on it to reduce the number of stale branches.
+Sometimes it makes sense to continue adding to the feature branch after the Pull Request, but it's useful to delete the branch when you stop working on it to reduce the number of stale branches.
 
 A _"development branch"_ is a term for a feature branch that may be shared by multiple developers and may hold a larger set of changes being staged for merging into master.
 
