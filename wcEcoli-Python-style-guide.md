@@ -52,11 +52,11 @@ and we can plan to:
       from path.to.mypkg import sibling
       from .sibling import example
 
-* 👍🏾Put **imports at the top of the file.**
+* 👍🏾Put **imports at the top of the file.** Certainly don't do `import` in repeatedly-executed code.
 
   Occasionally there are good reasons to break this rule, like `import pdb`.
 
-  Plan to fix cases like analysis plots that have imports nested within classes or functions.
+  Let's plan to fix cases like analysis plots that have imports nested within classes or functions.
 
 * 👍🏾Import separate modules on separate lines.
 
@@ -266,3 +266,18 @@ See https://google.github.io/styleguide/pyguide.html
   * 👍🏾 Adopt `from __future__ import absolute_import`.
   * Sooner or later, adopt `from __future__ import print_function`.
   * These will help facilitate an eventual Python 3 transition.
+
+# Performance Tips
+
+[Summarized from sources like [PythonSpeed](https://wiki.python.org/moin/PythonSpeed).]
+
+* Testing membership in a set or a dict is very fast, `O(n)`, unlike a list, tuple, or array.
+* Sorting a list using a _sort key_ is faster than using a _comparison function._
+* Mapping a function over a list, or using a list comprehension or generator comprehension, should be faster than a `for` loop since it pushes the loop work into compiled C code.
+* Local variables are faster to access than global variables, builtins, and attribute lookups.
+* Iterators are generally more memory-friendly and scalable than list operations, e.g. `xrange()`, `itertools.imap()`, `dict.iteritems` vs. `range()`, `map()`, `dict.items()`.
+* Core building blocks are coded in optimized C, including the builtin datatypes (lists, tuples, sets, and dictionaries) and extension modules like `array`, `itertools`, and `collections.deque`.
+* Builtin functions run faster than hand-built equivalents, e.g. `map(operator.add, v1, v2)` is faster than `map(lambda x, y: x+y, v1, v2)`.
+* For queue applications using `pop(0)` or `insert(0,v)`, `collections.deque()` offers superior `O(1)` performance over a list because it avoids the `O(n)` step of rebuilding a list for each insertion or deletion.
+* Chained comparisons like `x < y < z` are faster and hopefully more readable than `x < y and y < z`.
+* Threading can improve the response time in applications that would otherwise waste time waiting for I/O.
