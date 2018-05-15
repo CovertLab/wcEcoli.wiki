@@ -263,9 +263,13 @@ See https://google.github.io/styleguide/pyguide.html
   👍🏾 (John) - I strongly prefer 1.0 and 0.1; dangling periods look strange.
 
 * 👍🏾 Adopt `from __future__ import division` at the top of every file regardless of whether or not it is doing any division.  This is an extremely common (and typically silent) error to hit in Python 2. Use `//` for explicit integer division.
-  * 👍🏾 Adopt `from __future__ import absolute_import`.
-  * Sooner or later, adopt `from __future__ import print_function`.
-  * These will help facilitate an eventual Python 3 transition.
+* 👍🏾 Adopt `from __future__ import absolute_import`.
+* Sooner or later, adopt `from __future__ import print_function`.
+  * These future-imports will help facilitate an eventual Python 3 transition.
+
+* 👍🏾 (John, Jerry) A function should return consistent types rather than different types in different cases. Construct a dict or object or tuple to handle a union of cases. This makes it easier to understand and use.
+
+* 👍🏾 (Jerry) Prefer `format_string.format(...)` over `format_string % ...` because [printf-style % formatting has](https://docs.python.org/3/library/stdtypes.html?highlight=sprintf#printf-style-string-formatting) "a variety of quirks that lead to a number of common errors (such as failing to display tuples and dictionaries correctly)". `.format()` is a bit more readable and it offers some nice additional features. (See: More info on [the 4 ways to format strings in Python](https://dbader.org/blog/python-string-formatting).)
 
 # Performance Tips
 
