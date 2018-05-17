@@ -11,6 +11,8 @@ Sometimes it makes sense to continue adding to the feature branch after the Pull
 
 A _"development branch"_ is a term for a feature branch that may be shared by multiple developers and may hold a larger set of changes being staged for merging into master.
 
+_Tip:_ It's useful to separate _new feature_ changes from _bug fix_ changes from _code cleanup_ changes, but it's OK to do minor cleanup in the midst of a new feature or bug fix.
+
 ## Pull Requests
 
 Here's a diagram from GitHub with a bit more detail on the elements of a Pull Request:
