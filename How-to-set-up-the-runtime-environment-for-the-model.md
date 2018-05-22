@@ -1,0 +1,61 @@
+The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirements.txt) file contains terse setup instructions for a Python environment.
+
+On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling some packages.
+
+## Development tools
+
+Most of the team uses Sublime Text and PyCharm Pro.
+
+Also install git and maybe the GitHub Desktop app.
+
+On macOS, you might need to install Xcode, then run `xcode-select --install` (install its command line tools) in order to use the C compiler.
+
+
+## Setup Details
+
+### pyenv tools
+
+1. Install `pyenv`, `pyenv-virtualenv`, `pyenv-virtualenvwrapper`, `glpk`, `swig` (needed to install pip CVXcanon), and `suite-sparse` (if needed for `cvxopt` to call `glpk`). On Sherlock, these are already installed. Elsewhere, use your local package manager, e.g. brew on macOS.
+2. Set `pyenv` and optionally `pyenv-virtualenv` to initialize in your shell login script (`.bash_profile` on Linux, `.profile` on macOS, etc.).
+   - See [setup_using_python.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_using_python.md) and docs in the same directory about setting up this stuff, but beware that those docs are out of date, e.g. they're for now-obsolete Sherlock 1.0.
+   - Example `.profile` lines for macOS:
+
+```
+     export PYENV_ROOT=/usr/local/var/pyenv
+     if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
+```
+
+
+## Create a pyenv
+
+Note: When using pyenv and pip to install Python packages, note that some options may be needed like `PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install 2.7.15` and `CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary cvxopt`. It's not completely clear when to use them.
+
+1. Install the relevant version of Python in pyenv if it's not already there, enabling shared (dynamic) libraries.
+
+```
+  PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install 2.7.15
+```
+
+2. Create a pyenv.
+
+```
+  cd ~/wcEcoli  # or wherever your `wcEcoli` development directory is
+  pyenv local 2.7.15
+  pyenv virtualenv wcEcoli3  # picking a new pyenv name
+  pyenv local wcEcoli3
+```
+
+3. Upgrade the installers but _don't use pip==10.0.0 yet_ because it breaks cobra test.
+
+```
+  pip install --upgrade pip==9.0.3 setuptools virtualenv wheel
+```
+
+4. For Sherlock, see `$PI_HOME/installation_notes/scipy_with_openblas.txt` on how to build scipy from source using a site.cfg file. The example site.cfg might not be optimal.
+
+5. Then install all the other packages listed in `requirements.txt`:
+
+```
+  CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary cvxopt
+  pyenv rehash
+```
