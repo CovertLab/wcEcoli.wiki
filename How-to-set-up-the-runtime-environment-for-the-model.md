@@ -36,6 +36,8 @@ Note: When using pyenv and pip to install Python packages, note that some option
   PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install 2.7.15
 ```
 
+[If running the "small" unit tests (below) fails with an error that the loader can't load `.../pyenv/versions/.../lib/libpython2.7.a`, that means you didn't successfully enable the shared library.]
+
 2. Create a pyenv and use it for the local directory.
 
 ```
