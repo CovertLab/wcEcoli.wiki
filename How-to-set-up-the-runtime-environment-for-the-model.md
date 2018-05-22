@@ -8,7 +8,7 @@ Most of the team uses Sublime Text and PyCharm Pro.
 
 Also install git and maybe the GitHub Desktop app.
 
-On macOS, you might need to install Xcode, then run `xcode-select --install` (install its command line tools) in order to use the C compiler.
+On macOS, you might need to install Xcode, then run `xcode-select --install` (install its command line tools) in order to run the C compiler.
 
 
 ## Setup Details
@@ -17,7 +17,7 @@ On macOS, you might need to install Xcode, then run `xcode-select --install` (in
 
 1. Install `pyenv`, `pyenv-virtualenv`, `pyenv-virtualenvwrapper`, `glpk`, `swig` (needed to install pip CVXcanon), and `suite-sparse` (if needed for `cvxopt` to call `glpk`). On Sherlock, these are already installed. Elsewhere, use your local package manager, e.g. brew on macOS.
 2. Set `pyenv` and optionally `pyenv-virtualenv` to initialize in your shell login script (`.bash_profile` on Linux, `.profile` on macOS, etc.).
-   - See [setup_using_python.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_using_python.md) and docs in the same directory about setting up this stuff, but beware that those docs are out of date, e.g. they're for now-obsolete Sherlock 1.0.
+   - See [setup_using_python.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_using_python.md) and docs in the same directory about setting up this stuff including Linux modules, but beware that those docs are out of date, e.g. they're for now-obsolete Sherlock 1.0.
    - Example `.profile` lines for macOS:
 
 ```
@@ -60,4 +60,18 @@ Note: When using pyenv and pip to install Python packages, note that some option
 ```
   CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary cvxopt
   pyenv rehash
+```
+
+6. Compile the project's Cython code.
+
+```
+  make clean compile
+```
+
+Yes, it prints deprecation warnings.
+
+7. Run the "small" unit tests.
+
+```
+  nosetests -a smalltest
 ```
