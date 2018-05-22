@@ -36,12 +36,12 @@ Note: When using pyenv and pip to install Python packages, note that some option
   PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install 2.7.15
 ```
 
-2. Create a pyenv.
+2. Create a pyenv and use it for the local directory.
 
 ```
   cd ~/wcEcoli  # or wherever your `wcEcoli` development directory is
   pyenv local 2.7.15
-  pyenv virtualenv wcEcoli3  # picking a new pyenv name
+  pyenv virtualenv wcEcoli3  # <-- picking a new pyenv name
   pyenv local wcEcoli3
 ```
 
@@ -51,7 +51,9 @@ Note: When using pyenv and pip to install Python packages, note that some option
   pip install --upgrade pip==9.0.3 setuptools virtualenv wheel
 ```
 
-4. For Sherlock, see `$PI_HOME/installation_notes/scipy_with_openblas.txt` on how to build scipy from source using a site.cfg file. The example site.cfg might not be optimal.
+4. For Sherlock, see `$PI_HOME/installation_notes/scipy_with_openblas.txt` on how to build and install `scipy` from source using a site.cfg file. The example site.cfg might not be optimal.
+   - NOTE: A plain `pip install` might now suffice for scipy.
+   - TODO: Try using conda to install packages, esp. scipy, Intel MKL, and other binary packages. Also try the Intel Distribution for Python.
 
 5. Then install all the other packages listed in `requirements.txt`:
 
