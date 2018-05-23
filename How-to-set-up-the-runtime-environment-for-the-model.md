@@ -103,6 +103,7 @@ to avoid
   CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary cvxopt
   pyenv rehash
 ```
+   - NOTE: The backend for `matplotlib` might need to be changed to `agg` in `$PI_HOME/pyenv/versions/wcEcoli2/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc` after installation. Newer (> 1.5.3) versions should properly set a working backend during installation.
 
 6. Compile the project's Cython code.
 
