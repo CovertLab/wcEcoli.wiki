@@ -18,11 +18,32 @@ On macOS, you might need to install Xcode, then run `xcode-select --install` (in
 1. Install `pyenv`, `pyenv-virtualenv`, `pyenv-virtualenvwrapper`, `glpk`, `swig` (needed to install pip CVXcanon), and `suite-sparse` (if needed for `cvxopt` to call `glpk`). On Sherlock, these are already installed. Elsewhere, use your local package manager, e.g. brew on macOS.
 2. Set `pyenv` and optionally `pyenv-virtualenv` to initialize in your shell login script (`.bash_profile` on Linux, `.profile` on macOS, etc.).
    - See [setup_using_python.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_using_python.md) and docs in the same directory about setting up this stuff including Linux modules, but beware that those docs are out of date, e.g. they're for now-obsolete Sherlock 1.0.
+   - Example `.bash_profile` lines for Sherlock 2.0:
+
+```
+    module load wcEcoli/sherlock2
+
+    export PYENV_ROOT="${PI_HOME}/pyenv"
+    if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
+
+    if [ -d "${PYENV_ROOT}" ]; then
+        export PATH="${PYENV_ROOT}/bin:${PATH}"
+        eval "$(pyenv init -)"
+        eval "$(pyenv virtualenv-init -)"
+    fi
+```
+
    - Example `.profile` lines for macOS:
 
 ```
-     export PYENV_ROOT=/usr/local/var/pyenv
-     if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
+    export PYENV_ROOT=/usr/local/var/pyenv
+    if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
+```
+
+   - Also consider:
+
+```
+    export PYTHONPATH="$HOME/wcEcoli:$PYTHONPATH"
 ```
 
 
@@ -31,6 +52,25 @@ On macOS, you might need to install Xcode, then run `xcode-select --install` (in
 Note: When using pyenv and pip to install Python packages, note that some options may be needed like `PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install 2.7.15` and `CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary cvxopt`. It's not completely clear when to use them.
 
 1. Install the relevant version of Python in pyenv if it's not already there, enabling shared (dynamic) libraries.
+
+   Note: Before installing a new Python version on Sherlock, you might need to do [TODO: Should these be in module `wcEcoli/sherlock2`?]
+
+```
+    module load readline/7.0
+    module load sqlite/3.18.0
+```
+
+or:
+
+```
+    export CPPFLAGS=-I/share/software/user/open/sqlite/3.18.0/include:/share/software/user/open/readline/7.0/include
+```
+
+to avoid
+
+    WARNING: The Python readline extension was not compiled. Missing the GNU readline lib?
+    WARNING: The Python sqlite3 extension was not compiled. Missing the SQLite3 lib?
+
 
 ```
   PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install 2.7.15
