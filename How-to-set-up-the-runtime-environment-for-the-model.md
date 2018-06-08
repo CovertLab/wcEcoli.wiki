@@ -26,7 +26,6 @@ On macOS, iTerm2 is much nicer than the built-in Terminal app.
     module load wcEcoli/sherlock2
 
     export PYENV_ROOT="${PI_HOME}/pyenv"
-    if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
 
     if [ -d "${PYENV_ROOT}" ]; then
         export PATH="${PYENV_ROOT}/bin:${PATH}"
@@ -125,8 +124,15 @@ Yes, it prints deprecation warnings.
 
 After building the pyenv and cloning the repo to a local directory, you can create a project in PyCharm.
 
-[TODO] Say how to select the project's Python interpreter. In brief: PyCharm > Preferences > Project: wcEcoli > Project Interpreter > Add > **Existing environment** > [navigate to something like `/usr/local/var/pyenv/versions/wcEcoli2/python`].
+* Select the project's Python interpreter: PyCharm > Preferences > Project: wcEcoli > Project Interpreter > Add > **Existing environment** > [navigate to something like `/usr/local/var/pyenv/versions/wcEcoli2/python`].
+* Set Keyboard Shortcuts: Duplicate one of the available sets (e.g. "Mac OS X 10.5+"), then make changes to suit. A great change is to set Cmd-D (or Ctrl-D) for "Edit > Find > Add Selection for Next Occurrence". [This is like `find_under_expand` in Sublime Text. Cmd-G (or Ctrl-G) works like Sublime's `find_under_expand_skip`.]
 
-[TODO] Notes on setting up keyboard shortcuts, code style, inspections, ...
+[TODO] Notes on setting up code style, inspections, ...
+
+Great features to know:
+* Cmd-click (or Ctrl-click) a name to jump to its definition.
+* Navigate > Class, Navigate > File, Navigate > Symbol -- jump to any class, file, or symbol defined in the project or its libraries. This supports "fuzzy matching" where you can type characters in the name to narrow down the list.
+* Edit > Find > Find Usages -- find all references to the selected symbol.
+* Refactor -- commands to do small code refactorings like rename a function or change its calling signature.
 
 [TODO] more...
