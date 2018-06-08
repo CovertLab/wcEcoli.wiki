@@ -1,14 +1,16 @@
-The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirements.txt) file contains terse setup instructions for a Python environment.
+The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirements.txt) file contains terse setup instructions for a Python environment. See the additional details, below.
 
-On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling some packages.
+On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling native code packages like NumPy and glpk. This is useful to add new packages or new versions.
 
 ## Development tools
 
-Most of the team uses Sublime Text and PyCharm Pro.
+Most of the team uses Sublime Text 3 and PyCharm Pro.
 
 Also install git and maybe the GitHub Desktop app.
 
 On macOS, you might need to install Xcode, then run `xcode-select --install` (install its command line tools) in order to run the C compiler.
+
+On macOS, iTerm2 is much nicer than the built-in Terminal app.
 
 
 ## Setup Details
@@ -118,3 +120,13 @@ Yes, it prints deprecation warnings.
 ```
   nosetests -a smalltest
 ```
+
+### PyCharm setup
+
+After building the pyenv and cloning the repo to a local directory, you can create a project in PyCharm.
+
+[TODO] Say how to select the project's Python interpreter. In brief: PyCharm > Preferences > Project: wcEcoli > Project Interpreter > Add > **Existing environment** > [navigate to something like `/usr/local/var/pyenv/versions/wcEcoli2/python`].
+
+[TODO] Notes on setting up keyboard shortcuts, code style, inspections, ...
+
+[TODO] more...
