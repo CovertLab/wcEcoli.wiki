@@ -69,3 +69,7 @@ even if the float arrays contain the same numerical values.  Additionally,
 result = np.dot(float_array1, integer_array2)
 ```
 will be faster than the int-int product but a bit slower than the float-float product.  This is because the integer array will be cast to float, then passed to BLAS.  Thus, if you don't need the exactness of integer operations, and you need to run a dot-product several times (i.e. in an inner loop), you should pre-cast all your arrays to floats.
+
+# BLAS can oversubscribe to CPU threads
+
+If you run BLAS in multiple processes (like the parallel code in the Fitter), each BLAS process can try to use all available CPUs. Running with the environment variable `OPENBLAS_NUM_THREADS=1` prevents the spawned processes from stepping on each others toes.
