@@ -108,7 +108,7 @@ to avoid
       1. After installing or updating matplotlib, test if it imports:
       1. `cd` to a directory that does not have a `matplotlibrc` file.
       1. Be sure the pyenv `wcEcoli2` is active. (You can do this via `pyenv local wcEcoli2` if needed. Remember to unset it later.)
-      1. Start a python shell and type `import matplotlib.pyplot`.
+      1. Start a python shell and type `import matplotlib.pyplot`
       1. If that raises `ImportError: No module named _tkinter`, then edit the `.../site-packages/matplotlib/mpl-data/matplotlibrc` file, commenting out the `backend : TkAgg` line.
       1. Repeat the above test.
    - **NOTE:** FireWorks can be slowed down when refreshing a firework that depends on a lot of other fireworks.  This can be alleviated by applying the following fix after `pip install`.  For FireWorks (1.6.0) the lines of interest are from 977-999 in `$PI_HOME/pyenv/versions/wcEcoli2/lib/python2.7/site-packages/fireworks/core/firework.py`:
