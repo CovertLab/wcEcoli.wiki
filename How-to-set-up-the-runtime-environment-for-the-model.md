@@ -105,9 +105,9 @@ to avoid
   pyenv rehash
 ```
    - **NOTE:** Per [#161](https://github.com/CovertLab/wcEcoli/issues/161), the backend for `matplotlib` might need to be changed to `agg` in `$PYENV_ROOT/versions/wcEcoli2/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc`.
-      1. After installing or updating matplotlib:
+      1. After installing or updating matplotlib, test if it imports:
       1. `cd` to a directory that does not have a `matplotlibrc` file.
-      1. Be sure the pyenv `wcEcoli2` is active. (You can do this via `pyenv local wcEcoli2` or `pyenv shell wcEcoli2`.)
+      1. Be sure the pyenv `wcEcoli2` is active. (You can do this via `pyenv local wcEcoli2` if needed. Remember to unset it later.)
       1. Start a python shell and type `import matplotlib.pyplot`.
       1. If that raises `ImportError: No module named _tkinter`, then edit the `.../site-packages/matplotlib/mpl-data/matplotlibrc` file, commenting out the `backend : TkAgg` line.
       1. Repeat the above test.
