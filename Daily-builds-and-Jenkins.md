@@ -9,8 +9,24 @@ Whenever a pull request is submitted (or committed to) or a commit is added to m
 
 To access log output for each of the runs you need to ssh with port forwarding:
 
-`ssh <username>@sh-ln04.stanford.edu -L 4242:localhost:4242`
+    ssh <username>@sh-ln04.stanford.edu -L 4242:localhost:4242
 
-Then simply go to `localhost:4242` in a browser on your computer.  If this doesn't work, it is possible that the port from the compute node is not being properly forwarded to the login node.  If you have a job on the same compute node that Jenkins is running on, then run `ssh -nNT <compute_node> -L 4242:localhost:4242 &` from the login node and you should be able to access the port locally.
+Then simply go to `localhost:4242` in a browser on your computer.
 
-NOTE: if a PR build fails due to a network or Sherlock issue, you can rerun it by commenting on the PR on github with "retest this please"
+If this doesn't work, it is possible that the port from the compute node is not being properly forwarded to the login node.  You can work around it by running a job on the same compute node that Jenkins is running on. First look for the compute node that Jenkins is running on in the output of:
+
+    squeue -p mcovert
+
+then use:
+
+    srun -w <node> <other options>
+
+to request a specific node. Then run:
+
+    ssh -nNT <compute_node> -L 4242:localhost:4242 &
+
+from the login node and you should be able to access the port locally.
+
+**NOTE:** if a PR build fails due to a network or Sherlock issue, you can rerun it by commenting on the PR on github with
+
+    retest this please
