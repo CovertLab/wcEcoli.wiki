@@ -21,6 +21,10 @@ then use:
 
     srun -w <node> <other options>
 
+e.g.
+
+    srun -w sh-08-30 -p mcovert --time=2:00:00 --cpus-per-task=1 --pty bash -l
+
 to request a specific node. Then run:
 
     ssh -nNT <compute_node> -L 4242:localhost:4242 &
