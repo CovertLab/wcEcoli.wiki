@@ -4,13 +4,13 @@ On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling na
 
 ## Development tools
 
-Most of the team uses Sublime Text 3 and PyCharm Pro.
+Most of the team uses **Sublime Text 3** and **PyCharm Pro**.
 
-Also install git and maybe the GitHub Desktop app.
+Also install **git** and maybe the **GitHub Desktop app**.
 
 On macOS, you might need to install Xcode, then run `xcode-select --install` (install its command line tools) in order to run the C compiler.
 
-On macOS, iTerm2 is much nicer than the built-in Terminal app.
+On macOS, **iTerm2** is much nicer than the built-in Terminal app.
 
 
 ## Setup Details
@@ -84,14 +84,14 @@ to avoid
 ```
   cd ~/wcEcoli  # or wherever your `wcEcoli` development directory is
   pyenv local 2.7.15
-  pyenv virtualenv wcEcoli3  # <-- picking a new pyenv name
-  pyenv local wcEcoli3
+  pyenv virtualenv wcEcoli2  # <-- picking a new virtualenv name
+  pyenv local wcEcoli2
 ```
 
-3. Upgrade the installers but _don't use pip==10.0.0 yet_ because it breaks cobra test.
+3. Upgrade the installers.
 
 ```
-  pip install --upgrade pip==9.0.3 setuptools virtualenv wheel
+  pip install --upgrade pip setuptools virtualenv wheel
 ```
 
 4. For Sherlock, see `$PI_HOME/installation_notes/scipy_with_openblas.txt` on how to build and install `scipy` from source using a site.cfg file. The example site.cfg might not be optimal.
@@ -104,13 +104,14 @@ to avoid
   CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary cvxopt
   pyenv rehash
 ```
-   - **NOTE:** Per [#161](https://github.com/CovertLab/wcEcoli/issues/161), the backend for `matplotlib` might need to be changed to `agg` in `$PYENV_ROOT/versions/wcEcoli2/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc`.
-      1. After installing or updating matplotlib, test if it imports:
+   - **NOTE:** Per [#161](https://github.com/CovertLab/wcEcoli/issues/161), the backend for `matplotlib` might need to be changed from `TkAgg` to `agg` in `$PYENV_ROOT/versions/wcEcoli2/lib/python2.7/site-packages/matplotlib/mpl-data/matplotlibrc`.
+      1. After installing or updating matplotlib, test if it can import pyplot:
       1. `cd` to a directory that does not have a `matplotlibrc` file.
       1. Be sure the pyenv `wcEcoli2` is active. (You can do this via `pyenv local wcEcoli2` if needed. Remember to unset it later.)
       1. Start a python shell and type `import matplotlib.pyplot`
       1. If that raises `ImportError: No module named _tkinter`, then edit the `.../site-packages/matplotlib/mpl-data/matplotlibrc` file, commenting out the `backend : TkAgg` line.
       1. Repeat the above test.
+      1. Still within Python, `matplotlib.get_backend()` should return `'agg'` or similar.
    - **NOTE:** FireWorks can be slowed down when refreshing a firework that depends on a lot of other fireworks.  This can be alleviated by applying the following fix after `pip install`.  For FireWorks (1.6.0) the lines of interest are from 977-999 in `$PI_HOME/pyenv/versions/wcEcoli2/lib/python2.7/site-packages/fireworks/core/firework.py`:
 ```
 # what are the parent states?
