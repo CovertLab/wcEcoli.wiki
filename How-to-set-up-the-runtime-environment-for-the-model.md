@@ -1,4 +1,4 @@
-The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirements.txt) file contains terse setup instructions for a Python environment. See the additional details, below.
+The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirements.txt) file contains terse setup instructions for a Python environment, mainly the package list to use with `pip install`. See the additional details, below.
 
 On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling native code packages like NumPy and glpk. This is useful to add new packages or new versions.
 
@@ -8,9 +8,23 @@ Most of the team uses **Sublime Text 3** and **PyCharm Pro**.
 
 Also install **git** and maybe the **GitHub Desktop app**.
 
-On macOS, you might need to install Xcode, then run `xcode-select --install` (install its command line tools) in order to run the C compiler.
+On macOS, you need to have Xcode's command line tools to run the C compiler. Unless homebrew did that for you, run
 
-On macOS, **iTerm2** is much nicer than the built-in Terminal app.
+    xcode-select --install
+
+On macOS, use homebrew's `brew install` command
+
+    pyenv
+    pyenv-virtualenv
+    pyenv-virtualenvwrapper
+    glpk
+    swig
+    suite-sparse
+
+swig is needed to install pip CVXcanon.
+suite-sparse is needed for cvxopt to call glpk.
+
+Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
 
 
 ## Setup Details
@@ -39,9 +53,10 @@ On macOS, **iTerm2** is much nicer than the built-in Terminal app.
 ```
     export PYENV_ROOT=/usr/local/var/pyenv
     if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
+    if which pyenv-virtualenv-init > /dev/null; then eval "$(pyenv virtualenv-init -)"; fi
 ```
 
-   - Also consider:
+   - Also consider (when you're not working on other Python projects):
 
 ```
     export PYTHONPATH="$HOME/wcEcoli:$PYTHONPATH"
