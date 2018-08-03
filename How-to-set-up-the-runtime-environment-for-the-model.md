@@ -12,7 +12,7 @@ On macOS, you need to have Xcode's command line tools to run the C compiler. Unl
 
     xcode-select --install
 
-On macOS, use homebrew's `brew install` command
+On macOS, use homebrew's `brew install` command to install
 
     pyenv
     pyenv-virtualenv
