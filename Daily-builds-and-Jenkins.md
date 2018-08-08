@@ -9,7 +9,7 @@ Whenever a pull request is submitted (or committed to) or a commit is added to m
 
 To access log output for each of the runs you need to ssh with port forwarding:
 
-    ssh <username>@sh-ln04.stanford.edu -L 4242:localhost:4242
+    ssh <username>@sh-ln01.stanford.edu -L 4242:localhost:4242
 
 Then simply go to `localhost:4242` in a browser on your computer.
 
