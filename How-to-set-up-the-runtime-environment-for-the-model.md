@@ -161,3 +161,14 @@ After building the pyenv and cloning the repo to a local directory, you can crea
 * Hit `F1` to get documentation on an identifier's definition.
 
 [TODO] more...
+
+
+## iTerm2 Tips including for Sherlock
+
+iTerm2 is a macOS app that [improves greatly on the stock terminal app](https://www.iterm2.com/features.html).
+
+Tips (also see [the FAQ](https://www.iterm2.com/faq.html)):
+
+* If you configure it to save & load preferences to a Dropbox folder, you don't have to do much when switching to a new Mac.
+* tmux Integration lets you make and adjust window split panes much more easily than typing tmux commands.
+* [Shell Integration](https://www.iterm2.com/documentation-shell-integration.html) is very handy, but on Sherlock it didn't quite work with the pyenv virtualenv shell prompt. So for Sherlock I just set up the Triggers. The "Prompt Detected" trigger is probably the most useful one since it lets you jump between shell prompts in the terminal output.
