@@ -165,7 +165,7 @@ After building the pyenv and cloning the repo to a local directory, you can crea
 
 ## iTerm2 Tips including for Sherlock
 
-iTerm2 is a macOS app that [improves greatly on the stock terminal app](https://www.iterm2.com/features.html).
+iTerm2 is a macOS app that [greatly improves on the stock terminal app](https://www.iterm2.com/features.html).
 
 Tips (also see [the FAQ](https://www.iterm2.com/faq.html)):
 
