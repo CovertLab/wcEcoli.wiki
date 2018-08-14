@@ -171,4 +171,26 @@ Tips (also see [the FAQ](https://www.iterm2.com/faq.html)):
 
 * If you configure it to save & load preferences to a Dropbox folder, you don't have to do much when switching to a new Mac.
 * tmux Integration lets you make and adjust window split panes much more easily than typing tmux commands.
-* [Shell Integration](https://www.iterm2.com/documentation-shell-integration.html) is very handy, but on Sherlock it didn't quite work with the pyenv virtualenv shell prompt. So for Sherlock I just set up the Triggers. The "Prompt Detected" trigger is probably the most useful one since it lets you jump between shell prompts in the terminal output.
+* [Shell Integration](https://www.iterm2.com/documentation-shell-integration.html) is very handy, but the regular setup didn't work quite right on Sherlock with the pyenv virtualenv shell prompt. So for Sherlock, Jerry just set up the Triggers as documented on that page. The "Prompt Detected" trigger is probably the most useful part since it lets you jump between shell prompts in the terminal output.
+
+Example "Default" profile configuration for "Keys":
+* Option up/down arrows: scroll one line up/down
+* Shift left/right arrows: send hex code `0x02` or `0x06` (respectively) to move the cursor
+* Control left/right arrows: Send `^[b` or `^[f` (respectively; `^[` is ESC) to move the cursor by words (assuming your `.inputrc` file uses EMACS style readline editing, which is the default)
+* Option left/right arrows: Same as Control left/right arrows
+* Command left/right arrows: send hex code `0x01` or `0x05` (respectively) to move the cursor to the start/end of line
+* Left Option (alt) key: Esc+
+* Right Option (alt) key: Normal
+
+Example "Default" profile configuration for "Triggers":
+* `@login.sherlock.stanford.edu's password:` --> Open Password Manager
+* `Enter passphrase for key '/home/users/\w+/.ssh/id_rsa':` --> Open Password Manager
+* `^\[(\w+)@(sh-[\w-]+) login! ([^\]]+)]\$ ` --> Prompt Detected
+* ^ You can use the same regex for Report User & Host `\1@\2` and for Report Directory `\3`
+
+Example overall configuration for "Keys":
+* Control Tab, Control-Shift Tab: Next Tab, Previous Tab
+* Shift up/down arrows: Scroll One Line Up/Down
+* Command up/down arrow: Scroll to Top/End
+* Control up/down arrows, Page Up/Down, Command Page Up/Down, Shift Page Up/Down: Scroll One Page Up/Down
+* Command Home/End: Scroll to Top/End
