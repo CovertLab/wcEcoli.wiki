@@ -18,11 +18,17 @@ On macOS, use homebrew's `brew install` command to install
     pyenv-virtualenv
     pyenv-virtualenvwrapper
     glpk
+    openssl
     swig
     suite-sparse
+    xz
 
 swig is needed to install pip CVXcanon.
 suite-sparse is needed for cvxopt to call glpk.
+
+**Mojave:** Before upgrading to macOS Mojave, be sure that FUSE is up to date beforehand. After upgrading, run `xcode-select --install` again.
+
+**Mojave:** On macOS Mojave or higher (10.14+), see the steps to install additional SDK headers in [https://github.com/pyenv/pyenv/wiki/Common-build-problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems)
 
 Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
 
