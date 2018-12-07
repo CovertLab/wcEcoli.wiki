@@ -12,7 +12,7 @@ On macOS, you need to have Xcode's command line tools to run the C compiler. Unl
 
     xcode-select --install
 
-On macOS, use homebrew's `brew install` command to install
+On macOS, use homebrew's `brew install` command to install [see the `requirements.txt` file for the current list]
 
     pyenv
     pyenv-virtualenv
@@ -23,21 +23,64 @@ On macOS, use homebrew's `brew install` command to install
     suite-sparse
     xz
 
-swig is needed to install pip CVXcanon.
-suite-sparse is needed for cvxopt to call glpk.
+#### Mojave: Update FUSE before upgrading to macOS Mojave. After installing Mojave, run `xcode-select --install` again.
 
-**Mojave:** Before upgrading to macOS Mojave, be sure that FUSE is up to date beforehand. After upgrading, run `xcode-select --install` again.
-
-**Mojave:** On macOS Mojave or higher (10.14+), see the steps to install additional SDK headers in [https://github.com/pyenv/pyenv/wiki/Common-build-problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems)
+#### Mojave: For macOS Mojave or higher (10.14+), see the "you will also need to install the additional SDK headers" instructions on [https://github.com/pyenv/pyenv/wiki/Common-build-problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems)
 
 Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
+
+
+## Setup mods to fix Non-determinism Issues, Dec. 6, 2018
+
+**Problem:** Per [Issue #196](https://github.com/CovertLab/wcEcoli/issues/196), the Fitter does not always produce consistent results from run to run (serial or parallel). The following modifications to the setup instructions seem to fix that problem.
+
+**Background:** You can install different implementations of BLAS (Basic Linear Algebra Subprograms) and link NumPy and SimPy to call them.
+
+   1. Linux might come with an unoptimized version of BLAS.
+   2. MacOS comes with Apple's Accelerate. As of Dec. 5, 2018 OS 10.14.1 Mojave, it exhibits the Fitter non-determinism issues.
+   3. Intel provides [Math Kernel Library (MKL) and related software](https://software.intel.com/en-us/articles/installing-the-intel-distribution-for-python-and-intel-performance-libraries-with-pip-and) optimized for their CPUs. It seems to run a little faster than Accelerate and OpenBLAS, but as of Dec. 5, 2018, it exhibits the Fitter non-determinism issues. Eventually it'll fix that and become a good choice for speed and easier installation.
+
+   Installation steps [usable _after_ they fix the non-determinism bugs]:
+
+    pip uninstall numpy scipy scikit-learn -y  # if you have these standard packages installed
+    pip install intel-numpy intel-scipy tbb4py
+
+   4. OpenBLAS [release](https://github.com/xianyi/OpenBLAS/releases) 0.3.4 fixes several multi-threading bugs. This **does** seem to fix the non-determinism. But [0.3.4 has a macOS compatibility bug](https://github.com/xianyi/OpenBLAS/issues/1902). The fix is checked in and [slated for 0.3.5, Dec. 31, 2018](https://github.com/xianyi/OpenBLAS/milestone/24), at which time we can probably install it in one step:
+
+    brew install openblas
+
+   Meanwhile, the bug fix is in commit [701ea88347461e4c5d896765438dc870281b3834](https://github.com/xianyi/OpenBLAS/commit/701ea88347461e4c5d896765438dc870281b3834) of Monday Dec 3, 2018, so use these steps to compile it from source and install it somewhere [not usually in the compiler include path and linker library path]:
+
+    brew install gcc  # if you don't have a gfortran compiler
+    cd [the directory containing your git projects]
+    git clone https://github.com/xianyi/OpenBLAS
+    cd OpenBLAS && make FC=gfortran
+    sudo make PREFIX=/opt/OpenBLAS install  # pick another dir if you don't want to sudo
+
+To install NumPy and SciPy on OpenBLAS:
+
+   1. Download https://github.com/numpy/numpy/blob/master/site.cfg.example to your local file `~/.numpy-site.cfg`
+   2. Uncomment and edit these openblas lines (using the directory you installed it into):
+
+    [openblas]
+    libraries = openblas
+    library_dirs = /opt/OpenBLAS/lib
+    include_dirs = /opt/OpenBLAS/include
+
+   3. Install numpy and scipy from source without manually downloading them:
+
+    pip install numpy==1.14.5 scipy==1.0.1 --no-binary numpy,scipy
+
+   Or combine this step with installing all the other pips by running:
+
+    CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary numpy,scipy,cvxopt
 
 
 ## Setup Details
 
 ### pyenv tools
 
-1. Install `pyenv`, `pyenv-virtualenv`, `pyenv-virtualenvwrapper`, `glpk`, `swig` (needed to install pip CVXcanon), and `suite-sparse` (if needed for `cvxopt` to call `glpk`). On Sherlock, these are already installed. Elsewhere, use your local package manager, e.g. brew on macOS.
+1. Install `pyenv`, `pyenv-virtualenv`, `pyenv-virtualenvwrapper`, and others, per the `requirements.txt` file. On Sherlock, these are already installed. Elsewhere, use your local package manager, e.g. brew on macOS.
 2. Set `pyenv` and optionally `pyenv-virtualenv` to initialize in your shell login script (`.bash_profile` on Linux, `.profile` on macOS, etc.).
    - See [setup_using_python.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_using_python.md) and docs in the same directory about setting up this stuff including Linux modules, but beware that those docs are out of date, e.g. they're for now-obsolete Sherlock 1.0.
    - Example `.bash_profile` lines for Sherlock 2.0:
