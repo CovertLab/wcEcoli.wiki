@@ -60,7 +60,7 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
 To install NumPy and SciPy on OpenBLAS:
 
    1. Download https://github.com/numpy/numpy/blob/master/site.cfg.example to your local file `~/.numpy-site.cfg`
-   2. Uncomment and edit these openblas lines (using the directory you installed it into):
+   2. Uncomment and edit these openblas lines (naming the directory you installed it into):
 
     [openblas]
     libraries = openblas
