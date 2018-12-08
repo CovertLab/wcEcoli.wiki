@@ -37,43 +37,43 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
 **Background:** You can install different implementations of BLAS (Basic Linear Algebra Subprograms) and link NumPy and SimPy to call them.
 
    1. Linux might come with an unoptimized version of BLAS.
-   2. MacOS comes with Apple's Accelerate. As of Dec. 5, 2018 OS 10.14.1 Mojave, it exhibits the Fitter non-determinism issues.
-   3. Intel provides [Math Kernel Library (MKL) and related software](https://software.intel.com/en-us/articles/installing-the-intel-distribution-for-python-and-intel-performance-libraries-with-pip-and) optimized for their CPUs. It seems to run a little faster than Accelerate and OpenBLAS, but as of Dec. 5, 2018, it exhibits the Fitter non-determinism issues. Eventually it'll fix that and become a good choice for speed and easier installation.
+   2. MacOS comes with Apple's Accelerate. As of Dec. 5, 2018 OS 10.14.1 Mojave, it exhibits the Fitter non-determinism issues. See [#196](https://github.com/CovertLab/wcEcoli/issues/196).
+   3. Intel provides [Math Kernel Library (MKL) and related software](https://software.intel.com/en-us/articles/installing-the-intel-distribution-for-python-and-intel-performance-libraries-with-pip-and) optimized for their CPUs. It seems to run a little faster than Accelerate and OpenBLAS, and their `tbb` tool should fix the "oversubscription" problem where multiple processes collectively request too many CPU cores. **But** as of Dec. 5, 2018, it exhibits the Fitter non-determinism issues. Eventually it'll fix that and become a good choice for speed and easier installation.
 
-   Installation steps [usable _after_ they fix the non-determinism bugs]:
+      Installation steps [usable _after_ they fix the non-determinism bugs]:
 
-    pip uninstall numpy scipy scikit-learn -y  # if you have these standard packages installed
-    pip install intel-numpy intel-scipy tbb4py
+          pip uninstall numpy scipy scikit-learn -y  # if you have these standard packages installed
+          pip install intel-numpy intel-scipy tbb4py
 
    4. OpenBLAS [release](https://github.com/xianyi/OpenBLAS/releases) 0.3.4 fixes several multi-threading bugs. This **does** seem to fix the non-determinism. But [0.3.4 has a macOS compatibility bug](https://github.com/xianyi/OpenBLAS/issues/1902). The fix is checked in and [slated for 0.3.5, Dec. 31, 2018](https://github.com/xianyi/OpenBLAS/milestone/24), at which time we can probably install it in one step:
 
-    brew install openblas
+          brew install openblas
 
-   Meanwhile, the bug fix is in commit [701ea88347461e4c5d896765438dc870281b3834](https://github.com/xianyi/OpenBLAS/commit/701ea88347461e4c5d896765438dc870281b3834) of Monday Dec 3, 2018, so use these steps to compile it from source and install it somewhere [not usually in the compiler include path and linker library path]:
+      Meanwhile, the bug fix is in commit [701ea88347461e4c5d896765438dc870281b3834](https://github.com/xianyi/OpenBLAS/commit/701ea88347461e4c5d896765438dc870281b3834) of Monday Dec 3, 2018, so use these steps to compile it from source and install it somewhere [not usually in the compiler include path and linker library path]:
 
-    brew install gcc  # if you don't have a gfortran compiler
-    cd [the directory containing your git projects]
-    git clone https://github.com/xianyi/OpenBLAS
-    cd OpenBLAS && make FC=gfortran
-    sudo make PREFIX=/opt/OpenBLAS install  # pick another dir if you don't want to sudo
+          brew install gcc  # if you don't have a gfortran compiler
+          cd <the directory containing your git projects>
+          git clone https://github.com/xianyi/OpenBLAS
+          cd OpenBLAS && make FC=gfortran
+          sudo make PREFIX=/opt/OpenBLAS install  # pick another dir if you don't want to sudo
 
 To install NumPy and SciPy on OpenBLAS:
 
    1. Download https://github.com/numpy/numpy/blob/master/site.cfg.example to your local file `~/.numpy-site.cfg`
    2. Uncomment and edit these openblas lines (naming the directory you installed it into):
 
-    [openblas]
-    libraries = openblas
-    library_dirs = /opt/OpenBLAS/lib
-    include_dirs = /opt/OpenBLAS/include
+          [openblas]
+          libraries = openblas
+          library_dirs = /opt/OpenBLAS/lib
+          include_dirs = /opt/OpenBLAS/include
 
    3. Install numpy and scipy from source without manually downloading them:
 
-    pip install numpy==1.14.5 scipy==1.0.1 --no-binary numpy,scipy
+          pip install numpy==1.14.5 scipy==1.0.1 --no-binary numpy,scipy
 
-   Or combine this step with installing all the other pips by running:
+      Or combine this step with installing all the other pips by running:
 
-    CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary numpy,scipy,cvxopt
+          CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary numpy,scipy,cvxopt
 
 
 ## Setup Details
