@@ -45,9 +45,7 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
           pip uninstall numpy scipy scikit-learn -y  # if you have these standard packages installed
           pip install intel-numpy intel-scipy tbb4py
 
-   4. OpenBLAS [release](https://github.com/xianyi/OpenBLAS/releases) 0.3.4 fixes several multi-threading bugs. This **does** seem to fix the non-determinism. But [0.3.4 has a macOS compatibility bug](https://github.com/xianyi/OpenBLAS/issues/1902). The fix is checked in release `0.3.5`, Soon we should be able to install it in one step:
-
-          brew install openblas
+   4. OpenBLAS [release](https://github.com/xianyi/OpenBLAS/releases) `0.3.4` fixed several multi-threading bugs that **do** seem to fix most of our non-determinism problems. But [0.3.4 has a macOS compatibility bug](https://github.com/xianyi/OpenBLAS/issues/1902), which is fixed in release `0.3.5`. Soon we should be able to install it via `brew`.
 
       Meanwhile, the bug fix is in commit [701ea88347461e4c5d896765438dc870281b3834](https://github.com/xianyi/OpenBLAS/commit/701ea88347461e4c5d896765438dc870281b3834) of Monday Dec 3, 2018, so use these steps to compile it from source and install it somewhere [it does not usually belong on the compiler include path and the linker library path]:
 
