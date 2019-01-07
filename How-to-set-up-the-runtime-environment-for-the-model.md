@@ -45,13 +45,13 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
           pip uninstall numpy scipy scikit-learn -y  # if you have these standard packages installed
           pip install intel-numpy intel-scipy tbb4py
 
-   4. OpenBLAS [release](https://github.com/xianyi/OpenBLAS/releases) 0.3.4 fixes several multi-threading bugs. This **does** seem to fix the non-determinism. But [0.3.4 has a macOS compatibility bug](https://github.com/xianyi/OpenBLAS/issues/1902). The fix is checked in and [slated for 0.3.5, Dec. 31, 2018](https://github.com/xianyi/OpenBLAS/milestone/24), at which time we can probably install it in one step:
+   4. OpenBLAS [release](https://github.com/xianyi/OpenBLAS/releases) 0.3.4 fixes several multi-threading bugs. This **does** seem to fix the non-determinism. But [0.3.4 has a macOS compatibility bug](https://github.com/xianyi/OpenBLAS/issues/1902). The fix is checked in release `0.3.5`, Soon we should be able to install it in one step:
 
           brew install openblas
 
-      Meanwhile, the bug fix is in commit [701ea88347461e4c5d896765438dc870281b3834](https://github.com/xianyi/OpenBLAS/commit/701ea88347461e4c5d896765438dc870281b3834) of Monday Dec 3, 2018, so use these steps to compile it from source and install it somewhere [not usually in the compiler include path and linker library path]:
+      Meanwhile, the bug fix is in commit [701ea88347461e4c5d896765438dc870281b3834](https://github.com/xianyi/OpenBLAS/commit/701ea88347461e4c5d896765438dc870281b3834) of Monday Dec 3, 2018, so use these steps to compile it from source and install it somewhere [it does not usually belong on the compiler include path and the linker library path]:
 
-          brew install gcc  # if you don't have a gfortran compiler
+          brew install gcc  # if you didn't have a gfortran compiler
           cd <the directory containing your git projects>
           git clone https://github.com/xianyi/OpenBLAS
           cd OpenBLAS
@@ -62,20 +62,37 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
 To install NumPy and SciPy on OpenBLAS:
 
    1. Download https://github.com/numpy/numpy/blob/master/site.cfg.example to your local file `~/.numpy-site.cfg`
-   2. Uncomment and edit these openblas lines (naming the directory you installed it into):
+   2. Uncomment and edit these openblas lines (naming the directory you installed it into) (or just save these lines; the rest of the downloaded file is just instructions and commented-out configuration choices):
 
           [openblas]
           libraries = openblas
           library_dirs = /opt/OpenBLAS/lib
           include_dirs = /opt/OpenBLAS/include
 
-   3. Install numpy and scipy from source (without manually downloading them) using your openblas build:
+   3. Install numpy and scipy from source (without manually downloading them) in your pyenv using your openblas build:
 
+          cd wcEcoli
           pip install numpy==1.14.5 scipy==1.0.1 --no-binary numpy,scipy
 
       Or combine this step with installing all the other pips by running:
 
           CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary numpy,scipy,cvxopt
+
+      and to be sure:
+
+          theano-cache clear
+
+   4. Check the installation
+
+          python runscripts/debug/summarize_environment.py
+          # It should include `openblas_info` with `libraries` `'openblas'`, the `library_dirs` as you
+          # set, above, and `define_macros` with `'HAVE_CBLAS'`.
+          
+          python
+          import theano
+          theano.config.blas.ldflags
+          # This should look like `'-L/opt/OpenBLAS/lib -lopenblas -lopenblas'` with the library_dirs
+          # as you set above.
 
 
 ## Setup Details
