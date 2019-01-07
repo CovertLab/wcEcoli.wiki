@@ -78,20 +78,20 @@ To install NumPy and SciPy on OpenBLAS:
 
           CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary numpy,scipy,cvxopt
 
-      and to be sure:
+      and if you already installed theano:
 
           theano-cache clear
 
    4. Check the installation
 
           python runscripts/debug/summarize_environment.py
-          # It should include `openblas_info` with `libraries` `'openblas'`, the `library_dirs` as you
-          # set, above, and `define_macros` with `'HAVE_CBLAS'`.
+          # It should include openblas_info with libraries 'openblas', the library_dirs as you
+          # set, above, and define_macros with 'HAVE_CBLAS'.
           
           python
           import theano
           theano.config.blas.ldflags
-          # This should look like `'-L/opt/OpenBLAS/lib -lopenblas -lopenblas'` with the library_dirs
+          # This should look like '-L/opt/OpenBLAS/lib -lopenblas -lopenblas' with the library_dirs
           # as you set above.
 
 
