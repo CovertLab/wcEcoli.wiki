@@ -54,7 +54,9 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
           brew install gcc  # if you don't have a gfortran compiler
           cd <the directory containing your git projects>
           git clone https://github.com/xianyi/OpenBLAS
-          cd OpenBLAS && make FC=gfortran
+          cd OpenBLAS
+          git checkout v0.3.5
+          make FC=gfortran
           sudo make PREFIX=/opt/OpenBLAS install  # pick another dir if you don't want to sudo
 
 To install NumPy and SciPy on OpenBLAS:
@@ -67,7 +69,7 @@ To install NumPy and SciPy on OpenBLAS:
           library_dirs = /opt/OpenBLAS/lib
           include_dirs = /opt/OpenBLAS/include
 
-   3. Install numpy and scipy from source without manually downloading them:
+   3. Install numpy and scipy from source (without manually downloading them) using your openblas build:
 
           pip install numpy==1.14.5 scipy==1.0.1 --no-binary numpy,scipy
 
