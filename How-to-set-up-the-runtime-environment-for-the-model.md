@@ -30,24 +30,26 @@ On macOS, use homebrew's `brew install` command to install [see the `requirement
 Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
 
 
-## Setup mods to fix Non-determinism Issues, Dec. 6, 2018
+## Setup mods to fix Non-determinism Issues, Jan. 8, 2019
 
 **Problem:** Per [Issue #196](https://github.com/CovertLab/wcEcoli/issues/196), the Fitter does not always produce consistent results from run to run (serial or parallel). The following modifications to the setup instructions seem to fix that problem.
 
-**Background:** You can install different implementations of BLAS (Basic Linear Algebra Subprograms) and link NumPy and SimPy to call them.
+**Background:** You can install different implementations of BLAS (Basic Linear Algebra Subprograms) and link NumPy and SimPy to call them. OpenBLAS 0.3.5 fixes most of the problems with non-determinism and hanging.
 
-   1. Linux might come with an unoptimized version of BLAS.
-   2. MacOS comes with Apple's Accelerate. As of Dec. 5, 2018 OS 10.14.1 Mojave, it exhibits the Fitter non-determinism issues. See [#196](https://github.com/CovertLab/wcEcoli/issues/196).
-   3. Intel provides [Math Kernel Library (MKL) and related software](https://software.intel.com/en-us/articles/installing-the-intel-distribution-for-python-and-intel-performance-libraries-with-pip-and) optimized for their CPUs. It seems to run a little faster than Accelerate and OpenBLAS, and their `tbb` tool should fix the "oversubscription" problem where multiple processes collectively request too many CPU cores. **But** as of Dec. 5, 2018, it exhibits the Fitter non-determinism issues. Eventually it'll fix that and become a good choice for speed and easier installation.
+   * Linux might come with an unoptimized version of BLAS.
+   * MacOS comes with Apple's Accelerate. As of Dec. 5, 2018 OS 10.14.1 Mojave, it exhibits the Fitter non-determinism issues. See [#196](https://github.com/CovertLab/wcEcoli/issues/196).
+   * Intel provides [Math Kernel Library (MKL) and related software](https://software.intel.com/en-us/articles/installing-the-intel-distribution-for-python-and-intel-performance-libraries-with-pip-and) optimized for their CPUs. It seems to run a little faster than Accelerate and OpenBLAS, and their `tbb` tool should fix the "oversubscription" problem where multiple processes collectively request too many CPU cores. **But** as of Dec. 5, 2018, it exhibits the Fitter non-determinism issues. Eventually it'll fix that and become a good choice for speed and easier installation.
 
       Installation steps [usable _after_ they fix the non-determinism bugs]:
 
           pip uninstall numpy scipy scikit-learn -y  # if you have these standard packages installed
           pip install intel-numpy intel-scipy tbb4py
 
-   4. OpenBLAS [release](https://github.com/xianyi/OpenBLAS/releases) `0.3.4` fixed several multi-threading bugs that **do** seem to fix most of our non-determinism problems. But [0.3.4 has a macOS compatibility bug](https://github.com/xianyi/OpenBLAS/issues/1902), which is fixed in release `0.3.5`. Soon we should be able to install it via `brew`.
+   * OpenBLAS [release](https://github.com/xianyi/OpenBLAS/releases) `0.3.5` fixed several multi-threading bugs.
 
-      Meanwhile, the bug fix is in commit [701ea88347461e4c5d896765438dc870281b3834](https://github.com/xianyi/OpenBLAS/commit/701ea88347461e4c5d896765438dc870281b3834) of Monday Dec 3, 2018, so use these steps to compile it from source and install it somewhere [it does not usually belong on the compiler include path and the linker library path]:
+**Installation Steps:** For OpenBLAS, NumPy, and SciPy.
+
+   1. Fetch OpenBLAS source, compile it, and install it in a local directory [It does not usually belong on the compiler include path and the linker library path] [On Sherlock, it's in `/home/groups/mcovert/downloads-sherlock2/compiled/openblas/lib`]:
 
           brew install gcc  # if you didn't have a gfortran compiler
           cd <the directory containing your git projects>
@@ -55,19 +57,17 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
           cd OpenBLAS
           git checkout v0.3.5
           make FC=gfortran
-          sudo make PREFIX=/opt/OpenBLAS install  # pick another dir if you don't want to sudo
+          sudo make PREFIX=/opt/OpenBLAS install  # pick another dir if you don't/can't sudo
 
-To install NumPy and SciPy on OpenBLAS:
-
-   1. Download https://github.com/numpy/numpy/blob/master/site.cfg.example to your local file `~/.numpy-site.cfg`
-   2. Uncomment and edit these openblas lines (naming the directory you installed it into) (or just save these lines; the rest of the downloaded file is just instructions and commented-out configuration choices):
+   2. Download https://github.com/numpy/numpy/blob/master/site.cfg.example to your local file `~/.numpy-site.cfg`
+   3. Uncomment and edit these openblas lines (naming the directory you installed it into) (or just save these lines; the rest of the downloaded site.cfg file is just instructions and commented-out configuration choices):
 
           [openblas]
           libraries = openblas
           library_dirs = /opt/OpenBLAS/lib
           include_dirs = /opt/OpenBLAS/include
 
-   3. Install numpy and scipy from source (without manually downloading them) in your pyenv using your openblas build:
+   4. Install NumPy and SciPy from source (without manually downloading them) in your pyenv using your openblas build:
 
           cd wcEcoli
           pip install numpy==1.14.5 scipy==1.0.1 --no-binary numpy,scipy
@@ -80,7 +80,7 @@ To install NumPy and SciPy on OpenBLAS:
 
           theano-cache clear
 
-   4. Check the installation
+   5. Check the installation
 
           python runscripts/debug/summarize_environment.py
           # It should include openblas_info with libraries 'openblas', the library_dirs as you
