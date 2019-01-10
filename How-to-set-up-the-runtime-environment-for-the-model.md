@@ -67,7 +67,7 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
           library_dirs = /opt/OpenBLAS/lib
           include_dirs = /opt/OpenBLAS/include
 
-   4. Install NumPy and SciPy from source (without manually downloading them) in your pyenv using your openblas build:
+   4. Install NumPy and SciPy from source (without manually downloading them) in your pyenv using your openblas build [Q: When does `pip install` also need `--force-reinstall`?]:
 
           cd wcEcoli
           pip install numpy==1.14.5 scipy==1.0.1 --no-binary numpy,scipy
