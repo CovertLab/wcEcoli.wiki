@@ -60,17 +60,17 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
           sudo make PREFIX=/opt/OpenBLAS install  # pick another dir if you don't/can't sudo
 
    2. Download https://github.com/numpy/numpy/blob/master/site.cfg.example to your local file `~/.numpy-site.cfg`
-   3. Uncomment and edit these openblas lines (naming the directory you installed it into) (or just save these lines; the rest of the downloaded site.cfg file is just instructions and commented-out configuration choices):
+   3. Uncomment and edit these openblas lines (_naming the directory you installed it into_) (or just save these lines; the rest of the downloaded site.cfg file is just instructions and commented-out configuration choices):
 
           [openblas]
           libraries = openblas
           library_dirs = /opt/OpenBLAS/lib
           include_dirs = /opt/OpenBLAS/include
 
-   4. Install NumPy and SciPy from source (without manually downloading them) in your pyenv using your openblas build [Q: When does `pip install` also need `--force-reinstall`?]:
+   4. Install NumPy and SciPy from source (without manually downloading them) in your pyenv using your openblas build:
 
           cd wcEcoli
-          pip install numpy==1.14.5 scipy==1.0.1 --no-binary numpy,scipy
+          pip install numpy==1.14.5 scipy==1.0.1 --no-binary numpy,scipy --force-reinstall
 
       Or combine this step with installing all the other pips by running:
 
