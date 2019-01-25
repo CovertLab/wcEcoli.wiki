@@ -9,9 +9,9 @@ Whenever a pull request is submitted (or committed to) or a commit is added to m
 
 To access log output for each of the runs you need to ssh with port forwarding:
 
-    ssh <username>@sh-ln01.stanford.edu -L 4242:localhost:4242
+    ssh <username>@ln05.sherlock.stanford.edu -L 4242:localhost:4242
 
-Then simply go to `localhost:4242` in a browser on your computer.
+Then simply go to [localhost:4242](http://localhost:4242) in a browser on your computer.
 
 If this doesn't work, it is possible that the port from the compute node is not being properly forwarded to the login node.  You can work around it by running a job on the same compute node that Jenkins is running on. First look for the compute node that Jenkins is running on in the output of:
 
