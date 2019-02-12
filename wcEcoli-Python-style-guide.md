@@ -1,5 +1,18 @@
-_I condensed the PEP8 and Google style guides here, along with our decisions.
-Attach_ 👍🏾, 👎🏾, and ❓ _annotations. -- Jerry_
+_These guidelines are condensed from the PEP8 and Google style guides here, along with our decisions. -- Jerry_
+
+## Python 3 Deprecation Note
+Since Python 2 end-of-life is Jan. 1, 2020, it's time to transition all the code to Python 3 syntax. So:
+
+* Until we finish the transition, use syntax and features that are compatible with both Python 2 + 3. We'll use the conversion tools to do the bulk of the conversion work, but do make new and newly edited code compatible. Easy cases:
+  *  `raise Exception, args` → `raise Exception(args)`
+  *  `except TypeError, ZeroDivisionError:` → `except Exception as variable:`
+  *  `` `i` `` → `repr(i)`
+  *  `a <> b` → `a != b`
+  *  `a_dict.has_key(k)` → `k in a_dict`
+  *  `apply(f, args)` → `f(*args)`
+
+* Use `from __future__ import absolute_import, division, print_function` in all source files, after making and testing any needed adaptations.
+* See [Python 2.7 → 3.7 slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLdaIpPDNjKPQFtp7mBNfn7oTWK4Kct30/edit?usp=sharing) and [TODO] wiki pages.
 
 
 # Style Guides
