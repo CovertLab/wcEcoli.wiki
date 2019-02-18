@@ -18,7 +18,10 @@ On macOS, you need to have Xcode's command line tools to run the C compiler. Unl
 
 ## Setting up the pyenv tools
 
-1. Install `pyenv`, `pyenv-virtualenv`, `pyenv-virtualenvwrapper` using your local package manager, e.g. **homebrew** on macOS. (These are already installed on Sherlock.)
+1. Install `pyenv`, `pyenv-virtualenv`, `pyenv-virtualenvwrapper` using your local package manager, e.g. **homebrew** on macOS. (These are already installed on Sherlock.) E.g.
+   ```bash
+   brew install pyenv pyenv-virtualenv pyenv-virtualenvwrapper
+   ```
 2. Set `pyenv` and optionally `pyenv-virtualenv` to initialize in your shell login script (`.bash_profile` on Linux, `.profile` on macOS, etc.).
    - See [setup_using_python.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_using_python.md) and docs in the same directory about setting up this stuff including Linux modules, but beware that those docs are out of date, e.g. they're for now-obsolete Sherlock 1.0.
    - Example `.bash_profile` lines for Sherlock 2.0:
