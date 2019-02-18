@@ -8,13 +8,48 @@ On macOS, you need to have Xcode's command line tools to run the C compiler. Unl
 
     xcode-select --install
 
+**Tip:** On macOS, **iTerm2** is much nicer than the built-in Terminal app.
+
+## Additional steps for macOS Mojave
+
 **Mojave:** **Update FUSE before upgrading to macOS Mojave!** After installing Mojave, run `xcode-select --install` again.
 
 **Mojave:** For macOS Mojave or higher (10.14+), see the "you will also need to install the additional SDK headers" instructions on [https://github.com/pyenv/pyenv/wiki/Common-build-problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems)
 
-**Tip:** On macOS, **iTerm2** is much nicer than the built-in Terminal app.
+## Setting up the pyenv tools
 
-### PyCharm setup
+1. Install `pyenv`, `pyenv-virtualenv`, `pyenv-virtualenvwrapper` using your local package manager, e.g. **homebrew** on macOS. (These are already installed on Sherlock.)
+2. Set `pyenv` and optionally `pyenv-virtualenv` to initialize in your shell login script (`.bash_profile` on Linux, `.profile` on macOS, etc.).
+   - See [setup_using_python.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_using_python.md) and docs in the same directory about setting up this stuff including Linux modules, but beware that those docs are out of date, e.g. they're for now-obsolete Sherlock 1.0.
+   - Example `.bash_profile` lines for Sherlock 2.0:
+
+```bash
+    module load wcEcoli/sherlock2
+
+    export PYENV_ROOT="${PI_HOME}/pyenv"
+
+    if [ -d "${PYENV_ROOT}" ]; then
+        export PATH="${PYENV_ROOT}/bin:${PATH}"
+        eval "$(pyenv init -)"
+        eval "$(pyenv virtualenv-init -)"
+    fi
+```
+
+   - Example `.profile` lines for macOS:
+
+```bash
+    export PYENV_ROOT=/usr/local/var/pyenv
+    if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
+    if which pyenv-virtualenv-init > /dev/null; then eval "$(pyenv virtualenv-init -)"; fi
+```
+
+   - Also consider (when you're not working on other Python projects):
+
+```bash
+    export PYTHONPATH="$HOME/wcEcoli:$PYTHONPATH"
+```
+
+## PyCharm setup
 
 After building the pyenv and cloning the repo to a local directory, you can create a project in PyCharm.
 
@@ -23,7 +58,7 @@ After building the pyenv and cloning the repo to a local directory, you can crea
 
 [TODO] Notes on setting up code style, inspections, ...
 
-#### Great PyCharm features to know
+### Great PyCharm features to know
 
 * Cmd-click (or Ctrl-click) a name to jump to its definition.
 * Navigate > Class, Navigate > File, Navigate > Symbol -- jump to any class, file, or symbol defined in the project or its libraries. This supports "fuzzy matching" where you can type characters in the name to narrow down the list.
@@ -37,7 +72,7 @@ After building the pyenv and cloning the repo to a local directory, you can crea
 
 ## iTerm2 Tips
 
-iTerm2 is a macOS app that [greatly improves on the stock terminal app](https://www.iterm2.com/features.html).
+**iTerm2** is a macOS app that [greatly improves on the stock terminal app](https://www.iterm2.com/features.html).
 
 Tips (also see [the FAQ](https://www.iterm2.com/faq.html)):
 
