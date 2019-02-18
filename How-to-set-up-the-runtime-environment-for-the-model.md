@@ -1,8 +1,10 @@
+# Create a pyenv
+
 The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirements.txt) file contains terse setup instructions for a Python environment, mainly the package list to use with `pip install`. This page contains additional details.
 
-* On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling native code packages like `glpk`. This is useful to add new packages or new versions.
+* On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling native code packages like `glpk`, as needed to install new packages or new versions.
 * See [Development-Tools](Development-Tools) for instructions to install the development tools including a C compiler, xcode, and pyenv.
-* Use your package manager (e.g. **homebrew** on macOS) to install these packages [see the `requirements.txt` file for the current list]
+* Use your package manager (e.g. **homebrew** on macOS) to install the needed packages [see the `requirements.txt` file for the current list], e.g.:
 
   ```bash
   brew install glpk openssl swig suite-sparse xz
@@ -105,7 +107,7 @@ to avoid
 2. Create a pyenv and use it for the local directory.
 
 ```bash
-  cd ~/wcEcoli  # or wherever your `wcEcoli` development directory is
+  cd ~/wcEcoli  # or ~/dev/wcEcoli or wherever you cloned `wcEcoli` to
   pyenv local 2.7.15
   pyenv virtualenv wcEcoli2  # <-- picking a new virtualenv name
   pyenv local wcEcoli2
@@ -142,7 +144,7 @@ to avoid
   make clean compile
 ```
 
-Yes, thatt prints deprecation warnings.
+(Yes, that prints deprecation warnings.)
 
 7. Run the unit tests.
 
