@@ -2,9 +2,9 @@
 
 The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirements.txt) file contains terse setup instructions for a Python environment, mainly the package list to use with `pip install`. This page contains additional details.
 
-* On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling native code packages like `glpk`, as needed to install new packages or new versions.
-* See [Development-Tools](Development-Tools) for instructions to install the development tools including a C compiler, xcode, and pyenv.
-* Use your package manager (e.g. **homebrew** on macOS) to install the needed packages [see the `requirements.txt` file for the current list], e.g.:
+1. On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling native code packages like `glpk`, as needed to install new packages or new versions.
+2. See [Development-Tools](Development-Tools) for instructions to install the development tools including a C compiler and `pyenv`. Those steps include using your package manager to install `pyenv`, `pyenv-virtualenv`, and `pyenv-virtualenvwrapper`.
+3. Use your package manager (e.g. **homebrew** on macOS) to install the needed packages [see the `requirements.txt` file for the current list], e.g.:
 
   ```bash
   brew install glpk openssl swig suite-sparse xz
