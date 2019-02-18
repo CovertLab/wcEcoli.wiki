@@ -1,9 +1,15 @@
+# Style Guide
+
 _These guidelines are condensed from the PEP8 and Google style guides here, along with our decisions. -- Jerry_
 
-## Python 3 Deprecation Note
-Since Python 2 end-of-life is Jan. 1, 2020, it's time to transition all the code to Python 3 syntax. So:
+* See [PEP8](https://www.python.org/dev/peps/pep-0008/)
+* See [Google's Python style guide](https://google.github.io/styleguide/pyguide.html)
+* See our [March 12, 2018 meeting slides](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_55) with notes on the tradeoffs between alternatives.
 
-* Until we finish the transition, use syntax and features that are compatible with both Python 2 + 3. We'll use the conversion tools to do the bulk of the conversion work, but do make new and newly edited code compatible. Easy cases:
+## Note: Python 2 and 3 compatibility
+Since Python 2 end-of-life is Jan. 1, 2020, the project is transitioning to Python 3. **Code additions and changes should remain compatible with Python 2 and also be compatible with Python 3 to an increasing degree.**
+
+* Until we finish the transition, use syntax and features that are compatible with both Python 2 + 3. We'll use the conversion tools to do the bulk of the conversion work, but do make edits compatible. Easy cases:
   *  `raise Exception, args` → `raise Exception(args)`
   *  `except TypeError, ZeroDivisionError:` → `except Exception as variable:`
   *  `` `i` `` → `repr(i)`
@@ -11,17 +17,13 @@ Since Python 2 end-of-life is Jan. 1, 2020, it's time to transition all the code
   *  `a_dict.has_key(k)` → `k in a_dict`
   *  `apply(f, args)` → `f(*args)`
 
-* Use `from __future__ import absolute_import, division, print_function` in all source files, after making and testing any needed adaptations.
+* Put `from __future__ import absolute_import, division, print_function` in each source file after making and testing any needed adaptations.
 * See [Python 2.7 → 3.7 slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLdaIpPDNjKPQFtp7mBNfn7oTWK4Kct30/edit?usp=sharing) and [TODO] wiki pages.
 
 
 # Style Guides
 
-Style guides make recommendations among programming alternatives like [imports](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_107), [docstrings](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_123), [common patterns](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_117), [names](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_151), and [layout](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_131). The point is to reduce the likelihood of some bugs, increase code readability and familiarity, and make it easier for programmers to collaborate and merge code. But don't overdo consistency.
-
-* See https://www.python.org/dev/peps/pep-0008/
-* See [Google's Python style guide](https://google.github.io/styleguide/pyguide.html)
-* See our [March 12, 2018 meeting slides](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_55) with notes on the tradeoffs between alternatives.
+Style guides make recommendations among programming alternatives like [imports](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_107), [docstrings](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_123), [common patterns](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_117), [names](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_151), and [layout](https://docs.google.com/presentation/d/1pf6GQmMwbUoeASmNk1bmjYZ-PteJ0tSFH0v6P6vd5eE/edit#slide=id.g313d94100c_0_131). The purpose is to reduce the likelihood of some bugs, increase code readability and familiarity, and make it easier for programmers to collaborate and merge code. But don't overdo consistency.
 
 For each guideline, we could decide to:
 1. Set an expectation. Point it out in code reviews.
@@ -35,7 +37,7 @@ and we can plan to:
 
 ## PEP8 Style Guidelines -- with a few adjustments
 
-* 👍🏾**Indentation:** Stick with TABs in this project.
+* **Indentation:** Stick with TABs in this project.
   * Set your editor's TAB stops to 4 spaces.
   * Python assumes TAB stops are at 8 spaces unless told otherwise.
   * Python 3 disallows mixing the use of tab and space indentation.
@@ -47,56 +49,50 @@ and we can plan to:
 
   * (PEP8 recommends 4 spaces per indentation level but that's primarily for _shared code_.)
 
-* Use ASCII text in Python 2; UTF-8 in Python 3. Otherwise the file needs an encoding declaration.
+* Use 7-bit ASCII text in Python 2. It will be interpreted as valid UTF-8 in Python 3. Otherwise the file needs an encoding declaration.
 
-* 👍🏾The **line length** soft target is 79 columns; harder target at 99 columns; no hard limit. The same limit for comments and docstrings.
+* The **line length** soft target is 79 columns; harder target at 99 columns; no hard limit. The same limit for comments and docstrings.
   * A standard line length aids editor window layout and diff displays, but bio simulations might have many long names. It's annoying to stay within a hard limit but very useful to have a shared target.
   * (PEP8 recommends 79 columns, but 72 for comments and docstrings.)
   * A shell script to check for very long lines in source files:
 
         find . -name '*.py' -exec awk '{ if (length($0) > max) max = length($0) } END { if (max > 199) print max, FILENAME }' {} \;
 
-* 👍🏾Don't use implicit relative imports (e.g. `import sibling` where `sibling` is in the same directory) because it can import the wrong file (e.g. `import random`), it can import the same module twice (really?), and it doesn't work in Python 3.
+* Don't use implicit relative imports (e.g. `import sibling` where `sibling` is in the same directory) because it can import the wrong file (e.g. `import random`), it can import the same module twice (really?), and it doesn't work in Python 3.
 
-  Instead use absolute imports (preferred) or explicit relative imports:
+  Instead use absolute imports or explicit relative imports:
 
       from __future__ import absolute_import  # prevents implicit relative imports
       from . import sibling
       from path.to.mypkg import sibling
       from .sibling import example
 
-* 👍🏾Put **imports at the top of the file.** Certainly don't do `import` in repeatedly-executed code.
+* Put **imports at the top of the file.** Certainly don't do `import` in repeatedly-executed code.
 
   Occasionally there are good reasons to break this rule, like `import pdb`.
 
-  Let's plan to fix cases like analysis plots that have imports nested within classes or functions.
+* Import separate modules on separate lines.
 
-* 👍🏾Import separate modules on separate lines.
-
-* 👍🏾**Avoid wildcard imports** (`from <module> import *`).
+* **Avoid wildcard imports** (`from <module> import *`).
   * Never `import *` within a class or a function. That generates slow code and it won't compile in Python 3.
 
 * Use `if x is None:` or `if x is not None:` rather than `==` or `!=`, and likewise for other singletons like enum values (see pip enum34). It states a simpler aim. It's faster, esp. if it avoids calling a custom `__eq__()` method, and it might avoid exceptions or incorrect results in `__eq__(None)`.
 
-* 👍🏾Prefer to use Python's **implied line continuation** inside parentheses, brackets and braces over a backslash for line continuation.
+* Prefer to use Python's **implied line continuation** inside parentheses, brackets and braces over a backslash for line continuation.
 
 * Write **docstrings** for all public modules, functions, classes, and methods.
 
-  This is a nice goal.
+  A function docstring should start with an imperative sentence like "Plot all the things.".
 
-  👍🏾 (Travis) - might be worth it to go back and try to add some for functions that already exist but this should essentially be required for any new pushes.
+  Add docstrings to existing classes and functions while working on the code. A short introduction can be a big help vs. nothing.
 
-  👍🏾 (John) - Yes, this is very important.  Even just a sentence would make much of the code comprehensible.  I think we should also reevaluate what is 'public' or 'private' - I tried to use `_leading_underscores` sensibly but the current framework was one of my first big OOP endeavors, and oftentimes the pattern was broken.
+  Comments and docstrings that contradict the code are worse than no comments.
 
-* Comments that contradict the code are worse than no comments.
+* Reevaluate what is `public` vs. `_private`.
 
 
-* 👍🏾 **Line continuation**
+* **Line continuation**
 
-  PEP8 alternative:
-
-      foo = long_function_name(var_one, var_two,
-                               var_three, var_four)
   preferred:
 
       def long_function_name(
@@ -112,25 +108,16 @@ and we can plan to:
               ):
           print(var_one)
 
-  PyCharm is configurable but it implements this indentation style by default, and using the Refactor command to rename "long_function_name" will suitably adjust the indentation of the continuation lines.
+  PEP8 alternative:
 
-  ❓ (Travis) - I think the second is preferable because sometimes if we line up with the start of the parenthesis it limits the amount of space we have to work with and creates too many new lines.
+      foo = long_function_name(var_one, var_two,
+                               var_three, var_four)
 
-  👍🏾 (John) - Agreed, I prefer the latter.  Often I'll try to group related arguments on one line.
+  PyCharm is configurable but it implements the first indentation style by default, and using its Refactor command to rename "long_function_name" will automatically adjust the indentation of the continuation lines.
 
-* Prefer to put a line break before a binary operator, but after is also OK.
+* Import order: standard library imports, blank line, third party imports, blank line, local imports. It's nice to alphabetize each group by module name.
 
-* 👍🏾 Put at least one space before an inline comment, then `#␣` (that's one space after the `#`).
-
-  ❓ (John) - I don't quite get the logic on this one [two spaces before the `#`], except that without code formatting a `#` with one space on each side would look like an operator.  Inline comments are already so hard to fit on a line that adding one more character sounds irritating.
-
-* Two blank lines between top-level definitions, one blank line between method definitions. Other blank lines sparingly.
-
-  ❓ (John) - I'm pretty aggressive with whitespace, it helps me with readability.
-
-* Import order: standard library imports, blank line, third party imports, blank line, local imports.
-
-* Order:
+* Module content order:
 
       """Module docstring."""
       from __future__ import ...
@@ -138,9 +125,15 @@ and we can plan to:
       imports
       code
 
-* `"""Doc strings in triple quotes."""` whether it's one line or many; whether `"""` or `'''`. The `"""` that ends a multiline docstring should be on a line by itself.
+* `"""Docstrings in triple quotes."""` whether it's one line or many; whether `"""` or `'''`. The `"""` that ends a multiline docstring should be on a line by itself.
 
-* 👍🏾 Spacing like this (see the PEP8 doc for more info):
+* Two blank lines between top-level definitions. One blank line between method definitions. An additional blank line is OK to separate sections.
+
+* Prefer to put a line break before a binary operator, but after is also OK.
+
+* Put at least one space before an inline comment, then `#␣` (that's one space after the `#`). (PEP8 says at least two spaces before the `#`, but use your judgement.)
+
+* Spacing like this (see [PEP8](https://www.python.org/dev/peps/pep-0008/) for more info):
 
       # Put no spaces immediately within `()`, `[]`, or `{}`.
       spam(ham[1], {eggs: 2, salsa: 10})
@@ -173,37 +166,37 @@ and we can plan to:
       # Put zero or one space on both sides of a binary operator (except indentation).
       hypot2 = x*x + y*y
 
-  Avoid trailing whitespace. A backslash followed by a space and a newline does not count as a line continuation marker.
-
-  ❓ (John) - I prefer more spaces to less.  As with line-breaks I tend to use white space to group ideas together, so smaller ideas in a larger expression will sometimes get no spaces.  I don't think I will ever become accustomed to having no spaces around keyword arguments.
+  Avoid trailing whitespace -- a backslash followed by a space and a newline does not count as a line continuation marker.
 
 * Avoid compound statements on one line.
 
       if foo == 'blah': do_something()
 
-* Comments should be complete sentences. The first word should be capitalized unless it's an identifier that begins with a lower case letter.
+* Comments are usually complete sentences. The first word should be capitalized unless it's an identifier that begins with a lower case letter.
 
-* Style **names** like this:
+* Stylize **names** like this:
 
-      ClassName
-      ExceptionName # usually ends with "Error"
-      
-      GLOBAL_CONSTANT_NAME
-      
-      function_name, method_name
-      decorator_name
-      
-      local_var_name, global_var_name, instance_var_name, function_parameter_name
-      camelCase  # OK to match the existing style
-      
-      __mangled_class_attribute_name
-      _internal_name
-      
-      module_name
-      package  # underscores are discouraged
+   ```python
+   ClassName
+   ExceptionName  # usually ends with "Error"
+   
+   GLOBAL_CONSTANT_NAME
+   
+   function_name, method_name
+   decorator_name
+   
+   local_var_name, global_var_name, instance_var_name, function_parameter_name
+   camelCase  # OK to match the existing style
+   
+   __mangled_class_attribute_name
+   _internal_name
+   
+   module_name
+   package  # underscores are discouraged
+   ```
 
     * Public names (like a class used as a decorator) follow conventions for usage rather than implementation.
-    * Use a trailing "_" to avoid conflicting with a Python keyword like `yield_`, `complex_`, and `max_`.
+    * Use a trailing `_` to avoid conflicting with a Python keyword like `yield_`, `complex_`, or `max_`.
     * Don't invent `__double_leading_and_trailing_underscore__` special names.
     * Always use `self` for the first argument of an instance method and `cls` for the first argument of a class method.
     * Don't use `l`, `O`, or `I` for single character variable names.
@@ -211,9 +204,7 @@ and we can plan to:
     * Avoid using properties for expensive operations. The attribute notation suggests it's cheap.
     * Use the verb to distinguish methods like `get_value()` from `compute_value()`.
 
-* Documented interfaces are considered public, unless the documentation says they're provisional or internal. Undocumented interfaces are assumed to be internal.
-
-  ❓ (John) - I'm a bit fuzzy on what is considered an 'interface' in Python.
+* Documented interfaces are considered public unless the documentation says they're provisional or internal. Undocumented interfaces are assumed to be internal.
 
 * The `__all__` attribute is useful for introspection.
 
@@ -230,15 +221,15 @@ Programming tips:
 * Limit a `try` clause to a narrow range of code so it only doesn't bury totally unexpected exceptions.
 * Use a `with` statement or try/finally to ensure cleanup gets done. For a file-like object that that doesn't support the `with` statement, use `with contextlib.closing(urllib.urlopen("https://www.python.org/")):`.
 * In a function, make either all or none of the `return` statements return an explicit value.
-  * 👍🏾 Furthermore, have a consistent return type. Make a class instance, tuple, `namedtuple`, or dictionary to handle a union of different cases.
-  * 👍🏾 Any sort of failure should raise an explicit exception.
+  * Furthermore, have a consistent return type. Make a class instance, tuple, `namedtuple`, or dictionary to handle a union of different cases.
+  * Any kind of failure should raise an explicit exception.
 
 * Use string methods instead of the string module. They're faster and have the same API as Unicode strings.
 * String `.startswith()` and `.endswith()` are less error prone than string slicing.
 * Use e.g. `isinstance(obj, int)` instead of `type(obj) is type(1)` to check an object's type. Use `isinstance(obj, basestring)` to accept both str and unicode.
-  * 👍🏾 Better yet, avoid checking types except to catch common errors. It's cleaner to call different function for distinct input patterns or use O-O dispatch.
+  * Better yet, avoid checking types except to catch common errors. It's cleaner to call different function for distinct input patterns or use O-O dispatch.
 
-* Use `' '.join()` rather than looping over `a_string += stuff` to combine strings. It takes linear time rather than O(_n_^2) time.
+* Use `' '.join()` rather than looping over `a_string += stuff` to combine strings since `join()` takes linear time rather than O(_n_^2) time.
 
 
 
@@ -257,32 +248,24 @@ See https://google.github.io/styleguide/pyguide.html
 * Avoid (or minimize) features such as metaclasses, access to bytecode, on-the-fly compilation, dynamic inheritance, object reparenting, import hacks, reflection, modification of system internals, etc. [at least without compelling reasons].
 * Use extra parentheses instead of backslash line continuation.
 * Don't use parentheses in return statements or conditional statements except for implied line continuation or tuples.
-  * 👍🏾 Prefer explicit tuple parentheses, definitely for 1-element tuples. `(x,) = func()` not `x, = func()`. `for (i, x) in enumerate(...):`.
-  * [PyCharm recommends `return x, y` over `return (x, y)`.]
+  * Prefer explicit tuple parentheses, definitely for 1-element tuples. `(x,) = func()` not `x, = func()`. `for (i, x) in enumerate(...):`.
+  * PyCharm recommends `return x, y` over `return (x, y)`.
+  * There's a case to make for always using parentheses for tuple construction and tuple unpacking, but we haven't set a guideline for that.
 
-  👎🏾 (John) - I personally have started using the latter since the output of the function will be a tuple, and the parentheses make that explicit.  I also *always* use parentheses when tuple unpacking.
-
-* Write a doc string as a summary sentence, a blank line, then the rest.
+* Write a docstring as a summary sentence, a blank line, then the rest.
 * A function must have a docstring, unless it's: not externally visible, short, and obvious. Explain what you need to know to call it.
-* Classes should have doc strings.
-* Don't put code at the top level that you don't want executed when the file is imported, unit tested, or pydoc'd.
+* Classes should have docstrings.
+* Don't put code at the top level that you don't want to run when the file is imported, unit tested, or pydoc'd.
 
 
 
 ## Other Recommendations
 
-* It's common to write floating point literals like `1.0` or `0.1` rather than `1.` or `.1` for clarity, but NumPy uses `1.` and `0.1` so I guess we should follow suit.
+* Prefer to write floating point literals like `1.0` or `0.1` for clarity rather than `1.` or `.1`, but NumPy uses `1.` and `0.1` so we're not ruling that out.
 
-  👍🏾 (John) - I strongly prefer 1.0 and 0.1; dangling periods look strange.
+* A function should return consistent types rather than different types in different cases. Construct a dict or object or tuple to handle a union of cases. This makes it easier to understand and use.
 
-* 👍🏾 Adopt `from __future__ import division` at the top of every file regardless of whether or not it is doing any division.  This is an extremely common (and typically silent) error to hit in Python 2. Use `//` for explicit integer division.
-* 👍🏾 Adopt `from __future__ import absolute_import`.
-* Sooner or later, adopt `from __future__ import print_function`.
-  * These future-imports will help facilitate an eventual Python 3 transition.
-
-* 👍🏾 (John, Jerry) A function should return consistent types rather than different types in different cases. Construct a dict or object or tuple to handle a union of cases. This makes it easier to understand and use.
-
-* 👍🏾 (Jerry) Prefer `format_string.format(...)` over `format_string % ...` because [printf-style % formatting has](https://docs.python.org/3/library/stdtypes.html?highlight=sprintf#printf-style-string-formatting) "a variety of quirks that lead to a number of common errors (such as failing to display tuples and dictionaries correctly)". `.format()` is a bit more readable and it offers some nice additional features. (See: More info on [the 4 ways to format strings in Python](https://dbader.org/blog/python-string-formatting).)
+* Prefer `format_string.format(...)` over `format_string % ...` because [printf-style % formatting has](https://docs.python.org/3/library/stdtypes.html?highlight=sprintf#printf-style-string-formatting) "a variety of quirks that lead to a number of common errors (such as failing to display tuples and dictionaries correctly)". `.format()` is a bit more readable and it offers some nice additional features. (See: More info on [the 4 ways to format strings in Python](https://dbader.org/blog/python-string-formatting).)
 
 # Performance Tips
 
