@@ -1,34 +1,12 @@
-The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirements.txt) file contains terse setup instructions for a Python environment, mainly the package list to use with `pip install`. See the additional details, below.
+The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirements.txt) file contains terse setup instructions for a Python environment, mainly the package list to use with `pip install`. This page contains additional details.
 
-On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling native code packages like NumPy and glpk. This is useful to add new packages or new versions.
+* On Sherlock, see `$PI_HOME/downloads/` for notes on downloading and compiling native code packages like `glpk`. This is useful to add new packages or new versions.
+* See [Development-Tools](Development-Tools) for instructions to install the development tools including a C compiler, xcode, and pyenv.
+* Use your package manager (e.g. **homebrew** on macOS) to install these packages [see the `requirements.txt` file for the current list]
 
-## Development tools
-
-Most of the team uses **Sublime Text 3** and **PyCharm Pro**.
-
-Also install **git** and maybe the **GitHub Desktop app**.
-
-On macOS, you need to have Xcode's command line tools to run the C compiler. Unless homebrew did that for you, run
-
-    xcode-select --install
-
-On macOS, use homebrew's `brew install` command to install [see the `requirements.txt` file for the current list]
-
-    pyenv
-    pyenv-virtualenv
-    pyenv-virtualenvwrapper
-    glpk
-    openssl
-    swig
-    suite-sparse
-    xz
-
-#### Mojave: Update FUSE before upgrading to macOS Mojave. After installing Mojave, run `xcode-select --install` again.
-
-#### Mojave: For macOS Mojave or higher (10.14+), see the "you will also need to install the additional SDK headers" instructions on [https://github.com/pyenv/pyenv/wiki/Common-build-problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems)
-
-Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
-
+  ```bash
+  brew install glpk openssl swig suite-sparse xz
+  ```
 
 ## Setup mods to fix Non-determinism Issues, Jan. 8, 2019
 
@@ -60,7 +38,7 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
           sudo make PREFIX=/opt/OpenBLAS install  # pick another dir if you don't/can't sudo
 
    2. Download https://github.com/numpy/numpy/blob/master/site.cfg.example to your local file `~/.numpy-site.cfg`
-   3. Uncomment and edit these openblas lines (_naming the directory you installed it into_) (or just save these lines; the rest of the downloaded site.cfg file is just instructions and commented-out configuration choices):
+   3. Uncomment and edit these openblas lines (_naming the directory you installed it into_) (or just save these lines; the rest of the downloaded `site.cfg` file is just instructions and commented-out configuration choices):
 
           [openblas]
           libraries = openblas
@@ -93,42 +71,6 @@ Tip: On macOS, **iTerm2** is much nicer than the built-in Terminal app.
           # as you set above.
 
 
-## Setup Details
-
-### pyenv tools
-
-1. Install `pyenv`, `pyenv-virtualenv`, `pyenv-virtualenvwrapper`, and others, per the `requirements.txt` file. On Sherlock, these are already installed. Elsewhere, use your local package manager, e.g. brew on macOS.
-2. Set `pyenv` and optionally `pyenv-virtualenv` to initialize in your shell login script (`.bash_profile` on Linux, `.profile` on macOS, etc.).
-   - See [setup_using_python.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_using_python.md) and docs in the same directory about setting up this stuff including Linux modules, but beware that those docs are out of date, e.g. they're for now-obsolete Sherlock 1.0.
-   - Example `.bash_profile` lines for Sherlock 2.0:
-
-```
-    module load wcEcoli/sherlock2
-
-    export PYENV_ROOT="${PI_HOME}/pyenv"
-
-    if [ -d "${PYENV_ROOT}" ]; then
-        export PATH="${PYENV_ROOT}/bin:${PATH}"
-        eval "$(pyenv init -)"
-        eval "$(pyenv virtualenv-init -)"
-    fi
-```
-
-   - Example `.profile` lines for macOS:
-
-```
-    export PYENV_ROOT=/usr/local/var/pyenv
-    if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
-    if which pyenv-virtualenv-init > /dev/null; then eval "$(pyenv virtualenv-init -)"; fi
-```
-
-   - Also consider (when you're not working on other Python projects):
-
-```
-    export PYTHONPATH="$HOME/wcEcoli:$PYTHONPATH"
-```
-
-
 ## Create a pyenv
 
 Note: When using pyenv and pip to install Python packages, note that some options may be needed like `PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install 2.7.15` and `CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary cvxopt`. It's not completely clear when to use them.
@@ -137,14 +79,14 @@ Note: When using pyenv and pip to install Python packages, note that some option
 
    Note: Before installing a new Python version on Sherlock, you might need to do [TODO: Should these be in module `wcEcoli/sherlock2`?]
 
-```
+```bash
     module load readline/7.0
     module load sqlite/3.18.0
 ```
 
 or:
 
-```
+```bash
     export CPPFLAGS=-I/share/software/user/open/sqlite/3.18.0/include:/share/software/user/open/readline/7.0/include
 ```
 
@@ -154,7 +96,7 @@ to avoid
     WARNING: The Python sqlite3 extension was not compiled. Missing the SQLite3 lib?
 
 
-```
+```bash
   PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install 2.7.15
 ```
 
@@ -162,7 +104,7 @@ to avoid
 
 2. Create a pyenv and use it for the local directory.
 
-```
+```bash
   cd ~/wcEcoli  # or wherever your `wcEcoli` development directory is
   pyenv local 2.7.15
   pyenv virtualenv wcEcoli2  # <-- picking a new virtualenv name
@@ -171,7 +113,7 @@ to avoid
 
 3. Upgrade the installers.
 
-```
+```bash
   pip install --upgrade pip setuptools virtualenv wheel
 ```
 
@@ -181,7 +123,7 @@ to avoid
 
 5. Then install all the other packages listed in `requirements.txt`:
 
-```
+```bash
   CVXOPT_BUILD_GLPK=1 pip install -r requirements.txt --no-binary cvxopt
   pyenv rehash
 ```
@@ -194,69 +136,16 @@ to avoid
          * If it raised `ImportError: No module named _tkinter`, then edit the `.../site-packages/matplotlib/mpl-data/matplotlibrc` file, commenting out the line `backend : TkAgg`, then retest.
          * If it didn't raise an error, run `matplotlib.get_backend()` and check that it returns `'agg'` or similar.
 
-6. Compile the project's Cython code.
+6. Compile the project's native code.
 
-```
+```bash
   make clean compile
 ```
 
-Yes, it prints deprecation warnings.
+Yes, thatt prints deprecation warnings.
 
-7. Run the "small" unit tests.
+7. Run the unit tests.
 
+```bash
+  nosetests
 ```
-  nosetests -a smalltest
-```
-
-### PyCharm setup
-
-After building the pyenv and cloning the repo to a local directory, you can create a project in PyCharm.
-
-* Select the project's Python interpreter: PyCharm > Preferences > Project: wcEcoli > Project Interpreter > Add > **Existing environment** > [navigate to something like `/usr/local/var/pyenv/versions/wcEcoli2/python`].
-* Set Keyboard Shortcuts: Duplicate one of the available sets (e.g. "Mac OS X 10.5+"), then make changes to suit. A great change is to set Cmd-D (or Ctrl-D) for "Edit > Find > Add Selection for Next Occurrence". [This is like `find_under_expand` in Sublime Text. Cmd-G (or Ctrl-G) works like Sublime's `find_under_expand_skip`.]
-
-[TODO] Notes on setting up code style, inspections, ...
-
-#### Great PyCharm features to know
-
-* Cmd-click (or Ctrl-click) a name to jump to its definition.
-* Navigate > Class, Navigate > File, Navigate > Symbol -- jump to any class, file, or symbol defined in the project or its libraries. This supports "fuzzy matching" where you can type characters in the name to narrow down the list.
-* Edit > Find > Find Usages -- find all references to the selected symbol.
-* Double-press Shift -- search everywhere in the project.
-* Refactor -- commands to do small code refactorings like rename a function or change its calling signature.
-* Hit `F1` to get documentation on an identifier's definition.
-
-[TODO] more...
-
-
-## iTerm2 Tips including for Sherlock
-
-iTerm2 is a macOS app that [greatly improves on the stock terminal app](https://www.iterm2.com/features.html).
-
-Tips (also see [the FAQ](https://www.iterm2.com/faq.html)):
-
-* If you configure it to save & load preferences to a Dropbox folder, you don't have to do much when switching to a new Mac.
-* tmux Integration lets you make and adjust window split panes much more easily than typing tmux commands.
-* [Shell Integration](https://www.iterm2.com/documentation-shell-integration.html) is very handy, but the regular setup didn't work quite right on Sherlock with the pyenv virtualenv shell prompt. So for Sherlock, Jerry just set up the Triggers as documented on that page. The "Prompt Detected" trigger is probably the most useful part since it lets you jump between shell prompts in the terminal output.
-
-Example "Default" profile configuration for "Keys":
-* Option up/down arrows: scroll one line up/down
-* Shift left/right arrows: send hex code `0x02` or `0x06` (respectively) to move the cursor
-* Control left/right arrows: Send `^[b` or `^[f` (respectively; `^[` is ESC) to move the cursor by words (assuming your `.inputrc` file uses EMACS style readline editing, which is the default)
-* Option left/right arrows: Same as Control left/right arrows
-* Command left/right arrows: send hex code `0x01` or `0x05` (respectively) to move the cursor to the start/end of line
-* Left Option (alt) key: Esc+
-* Right Option (alt) key: Normal
-
-Example "Default" profile configuration for "Triggers":
-* `@login.sherlock.stanford.edu's password:` --> Open Password Manager
-* `Enter passphrase for key '/home/users/\w+/.ssh/id_rsa':` --> Open Password Manager
-* `^\[(\w+)@(sh-[\w-]+) login! ([^\]]+)]\$ ` --> Prompt Detected
-* ^ You can use the same regex for Report User & Host `\1@\2` and for Report Directory `\3`
-
-Example overall configuration for "Keys":
-* Control Tab, Control-Shift Tab: Next Tab, Previous Tab
-* Shift up/down arrows: Scroll One Line Up/Down
-* Command up/down arrow: Scroll to Top/End
-* Control up/down arrows, Page Up/Down, Command Page Up/Down, Shift Page Up/Down: Scroll One Page Up/Down
-* Command Home/End: Scroll to Top/End
