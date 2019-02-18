@@ -6,9 +6,9 @@ The [requirements.txt](https://github.com/CovertLab/wcEcoli/blob/master/requirem
 2. See [Development-Tools](Development-Tools) for instructions to install the development tools including a C compiler and `pyenv`. Those steps include using your package manager to install `pyenv`, `pyenv-virtualenv`, and `pyenv-virtualenvwrapper`.
 3. Use your package manager (e.g. **homebrew** on macOS) to install the needed packages [see the `requirements.txt` file for the current list], e.g.:
 
-  ```bash
-  brew install glpk openssl swig suite-sparse xz
-  ```
+   ```bash
+   brew install glpk openssl swig suite-sparse xz
+   ```
 
 ## Setup mods to fix Non-determinism Issues, Jan. 8, 2019
 
