@@ -26,35 +26,42 @@ On macOS, you need to have Xcode's command line tools to run the C compiler. Unl
    ```bash
    brew install pyenv pyenv-virtualenv pyenv-virtualenvwrapper
    ```
-2. Set `pyenv` and optionally `pyenv-virtualenv` to initialize in your shell login script (`.bash_profile` on Linux, `.profile` on macOS, etc.).
+2. Set `pyenv` and optionally `pyenv-virtualenv` to initialize in your shell login script (`.bash_profile` on Linux; `.profile` or `.bash_profile` on macOS, etc.).
    - See [setup_using_python.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_using_python.md) and docs in the same directory about setting up this stuff including Linux modules, but beware that those docs are out of date, e.g. they're for now-obsolete Sherlock 1.0.
-   - Example `.bash_profile` lines for Sherlock 2.0:
 
-```bash
-    module load wcEcoli/sherlock2
+   - Example `.profile` or `.bash_profile` lines for macOS:
 
-    export PYENV_ROOT="${PI_HOME}/pyenv"
+   ```bash
+   export PYENV_ROOT=/usr/local/var/pyenv
+   if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
+   if which pyenv-virtualenv-init > /dev/null; then eval "$(pyenv virtualenv-init -)"; fi
+   ## -- Do this before sourcing iterm2_shell_integration
+   ```
 
-    if [ -d "${PYENV_ROOT}" ]; then
-        export PATH="${PYENV_ROOT}/bin:${PATH}"
-        eval "$(pyenv init -)"
-        eval "$(pyenv virtualenv-init -)"
-    fi
-```
+   - Example `.bash_profile` lines for Sherlock:
 
-   - Example `.profile` lines for macOS:
+   ```bash
+   module load wcEcoli/sherlock2
 
-```bash
-    export PYENV_ROOT=/usr/local/var/pyenv
-    if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
-    if which pyenv-virtualenv-init > /dev/null; then eval "$(pyenv virtualenv-init -)"; fi
-```
+   export PYENV_ROOT="${PI_HOME}/pyenv"
 
-   - Also consider (when you're not working on other Python projects):
+   if [ -d "${PYENV_ROOT}" ]; then
+       export PATH="${PYENV_ROOT}/bin:${PATH}"
+       eval "$(pyenv init -)"
+       eval "$(pyenv virtualenv-init -)"
+   fi
+   ```
 
-```bash
-    export PYTHONPATH="$HOME/wcEcoli:$PYTHONPATH"
-```
+3. Also consider adding this to your profile (when you're not working on other Python projects):
+
+   ```bash
+   export PYTHONPATH="$HOME/wcEcoli:$PYTHONPATH"
+   ```
+
+4. Open a new shell so it runs the updated profile.
+
+5. NOTE: if you have a `~/.local/` directory, paths might not work properly with `pyenv` and you might receive error messages. ([TODO] In that case, delete the directory?)
+
 
 ## PyCharm setup
 
