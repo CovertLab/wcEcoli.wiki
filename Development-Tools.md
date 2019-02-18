@@ -14,7 +14,11 @@ On macOS, you need to have Xcode's command line tools to run the C compiler. Unl
 
 **Mojave:** **Update FUSE before upgrading to macOS Mojave!** After installing Mojave, run `xcode-select --install` again.
 
-**Mojave:** For macOS Mojave or higher (10.14+), see the "you will also need to install the additional SDK headers" instructions on [https://github.com/pyenv/pyenv/wiki/Common-build-problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems)
+**Mojave:** For macOS Mojave or higher (10.14+), see the "you will also need to install the additional SDK headers" instructions on [https://github.com/pyenv/pyenv/wiki/Common-build-problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems). In short:
+
+   ```bash
+   sudo installer -pkg /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg -target /g
+   ```
 
 ## Setting up the pyenv tools
 
