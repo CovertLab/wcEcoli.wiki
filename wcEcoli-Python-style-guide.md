@@ -193,6 +193,8 @@ and we can plan to:
    
    module_name
    package  # underscores are discouraged
+   
+   T, AnyStr, Num, VT_co, KT_contra  # type variables and covariant or contravariant types
    ```
 
     * Public names (like a class used as a decorator) follow conventions for usage rather than implementation.
