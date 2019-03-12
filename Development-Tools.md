@@ -7,9 +7,19 @@ This page explains how to install the needed development tools. You won't have t
 
 For macOS, you need Xcode's command line tools including the C compiler, make, and git. Run:
 
-    xcode-select --install
+```bash
+xcode-select --install
+```
 
-For other OSs, look elsewhere for instructions to install **gcc**, **git**, and **make**.
+For Ubuntu:
+
+```bash
+sudo apt install -y gcc make build-essential wget curl llvm
+```
+
+For Sherlock, the needed tools are already installed.
+
+For other OSs, you'll need at least **gcc**, **git**, and **make**.
 
 
 
@@ -21,6 +31,25 @@ _pyenv_ and _virtualenv_ are tools to install versions of Python and switch betw
    ```bash
    brew install pyenv pyenv-virtualenv pyenv-virtualenvwrapper
    ```
+
+   See [pyenv Installation](https://github.com/pyenv/pyenv#installation) for various ways to install pyenv on various operating systems.
+
+   Or try these commands on Ubuntu:
+
+   ```bash
+   git clone https://github.com/pyenv/pyenv.git ~/.pyenv
+   echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bash_profile
+   echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bash_profile
+   echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bash_profile
+   source ~/.bash_profile
+
+   git clone https://github.com/pyenv/pyenv-virtualenv.git $(pyenv root)/plugins/pyenv-virtualenv
+   echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bash_profile
+
+   git clone https://github.com/pyenv/pyenv-virtualenvwrapper.git $(pyenv root)/plugins/pyenv-virtualenvwrapper
+   source ~/.bash_profile
+   ```
+
 2. Set your shell login script (`.bash_profile` on Linux; `.profile` or `.bash_profile` on macOS, etc.) to initialize `pyenv` and optionally `pyenv-virtualenv` for each shell. To do this, follow the steps below or the more intricate instructions under "Add pyenv init to your shell" in [pyenv Installation](https://github.com/pyenv/pyenv#installation).
    - Example `.profile` or `.bash_profile` lines for macOS:
 
@@ -28,10 +57,10 @@ _pyenv_ and _virtualenv_ are tools to install versions of Python and switch betw
    export PYENV_ROOT=/usr/local/var/pyenv
    if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
    if which pyenv-virtualenv-init > /dev/null; then eval "$(pyenv virtualenv-init -)"; fi
-   ## -- Do this before sourcing iterm2_shell_integration
+   ## -- Do this *before* sourcing iterm2_shell_integration
    ```
 
-   - Example `.bash_profile` lines for Stanford's "Sherlock" compute cluster (more info at [setup_getting_started.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_getting_started.md), but it's not up to date):
+   - Example `.bash_profile` lines for Stanford's "Sherlock" compute cluster, and note the `module load` command (more info at [setup_getting_started.md](https://github.com/CovertLab/ComputationalResources/blob/master/_sherlock/setup_getting_started.md), but that doc is out of date):
 
    ```bash
    module load wcEcoli/sherlock2
@@ -45,18 +74,18 @@ _pyenv_ and _virtualenv_ are tools to install versions of Python and switch betw
    fi
    ```
 
-3. You'll need to put the project on the `PYTHONPATH` when working on it. Consider adding this to your profile or creating a shell alias to do it when you work on wcEcoli:
+3. Open a new shell so it runs the updated profile.
+
+4. You'll need to put the project on the `PYTHONPATH` when working on it. Consider adding this to your profile _or_ creating a shell alias to do it when you work on wcEcoli:
 
    ```bash
    export PYTHONPATH="$HOME/wcEcoli:$PYTHONPATH"
    ```
 
-4. Open a new shell so it runs the updated profile.
-
 5. **NOTE:** if you have a `~/.local/` directory, paths might not work properly with `pyenv` and you might receive error messages. ([TODO] What error messages? Delete the directory?)
 
 
-## Additional requirement for macOS Mojave
+## Additional requirements for macOS Mojave
 
 **macOS Mojave (10.14+):**
   * **Update FUSE before upgrading to macOS Mojave** if you have FUSE.
@@ -84,6 +113,7 @@ After building the pyenv and cloning the repo to a local directory, you can crea
 * Set Keyboard Shortcuts: Duplicate one of the available sets (e.g. "Mac OS X 10.5+"), then make changes to suit. A great change is to set Cmd-D (or Ctrl-D) for "Edit > Find > Add Selection for Next Occurrence". [This is like `find_under_expand` in Sublime Text. Cmd-G (or Ctrl-G) works like Sublime's `find_under_expand_skip`.]
 
 [TODO] Notes on setting up code style, inspections, ...
+
 
 ### Great PyCharm features to know
 
