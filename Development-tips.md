@@ -1,2 +1,2 @@
 * In a GitHub Pull Request conversation, post a `retest this please` comment to ask Jenkins to rerun its build-and-test cycle.
-* [Development info is now in the [docs/README](https://github.com/CovertLab/wcEcoli/tree/master/docs) directory.]
+* [Development info is now in the [docs/](https://github.com/CovertLab/wcEcoli/tree/master/docs) directory.]
