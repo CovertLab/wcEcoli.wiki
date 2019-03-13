@@ -1,6 +1,6 @@
 Potential opportunities to make the software run significantly faster and/or in less memory:
 
-* Fireworks commands like `lpad get_fws` can take 10-20 seconds (!), apparently loading and serializing the tasks (classes or instances?) in order to [Register your Firetask](https://materialsproject.github.io/fireworks/guide_to_writing_firetasks.html?highlight=explicit_serialize#step-3-register-your-firetask), and at least one of those tasks is making it recurse over much of the codebase.  
+* [Fixed in newer releases of Fireworks?] Fireworks commands like `lpad get_fws` can take 10-20 seconds (!), apparently loading and serializing the tasks (classes or instances?) in order to [Register your Firetask](https://materialsproject.github.io/fireworks/guide_to_writing_firetasks.html?highlight=explicit_serialize#step-3-register-your-firetask), and at least one of those tasks is making it recurse over much of the codebase.  
 It might save a bunch of time to register the firetasks another way: "modify the USER_PACKAGES variable of the FW config to include the package for where to find the Firetask..."
 * Jenkins builds can run out of memory.
 * Running all the analysis scripts can run out of memory. Are some of them leaking large objects?  
