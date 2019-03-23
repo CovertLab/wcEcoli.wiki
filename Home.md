@@ -3,7 +3,7 @@ Welcome to the wcEcoli wiki!
 ### Wiki usage heuristics
 
 * Documentation to include in release forks is better in the repo itself, versioned with the code.
-* Documentation for internal use (e.g. branch strategy) can be kept separate by putting it in the wiki.
+* Documentation for internal use (e.g. **branch flow** techniques) can be kept separate, in the wiki.
 * Docs on the code, its development (e.g. style guide), and use (e.g. how to run) are better in the repo, typically in the `docs/` directory.
 * Quick notes and tips can go in the wiki.
 * (Other categories?)
