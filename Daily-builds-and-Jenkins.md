@@ -17,6 +17,10 @@ If this doesn't work, it is possible that the port from the compute node is not 
 
     squeue -p mcovert
 
+or
+
+    squeue | grep jenkins
+
 then use:
 
     srun -w <node> <other options>
