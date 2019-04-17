@@ -15,4 +15,5 @@ also ![an equation using URL encoding](https://latex.codecogs.com/gif.latex?%5Cl
 * [on a GitHub Markup Issue](https://github.com/github/markup/issues/897)
 * [on Stack Overflow](https://stackoverflow.com/q/1381741/1682419)
 * [Survey of Syntax for Math in MarkDown](https://github.com/cben/mathdown/wiki/math-in-markdown)
-* There are web services to display GitHub documents in ipython or other formats, but those servers can't fetch the document from a private repo.
+* There are web services to display GitHub documents in ipython and other formats, but those servers can't fetch the document from a private repo.
+* We could write a client-side git commit hook (GitHub doesn't support server-side git hooks) to convert math latex markup into images, but it looks like everyone needing it would have to install a latex-to-pdf renderer and then using imagemagick or something to convert that output to PNG format, or something similar.
