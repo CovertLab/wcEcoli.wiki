@@ -8,7 +8,9 @@ The snippet contains an `<img src=...>` tag to get the server to return an image
 
 An example from `docs/metabolism.md`: <a href="https://www.codecogs.com/eqnedit.php?latex=\large&space;\mathrm{minimize&space;}&space;\,&space;\sum_i&space;\left|&space;1-\frac{C_i}{C_{o,i}}&space;\right|\" target="_blank"><img src="https://latex.codecogs.com/png.latex?%5Clarge%20%5Cmathrm%7Bminimize%20%7D%20%5C%2C%20%5Csum_i%20%5Cleft%7C%201-%5Cfrac%7BC_i%7D%7BC_%7Bo%2Ci%7D%7D%20%5Cright%7C" title="\large \mathrm{minimize } \, \sum_i \left| 1-\frac{C_i}{C_{o,i}} \right|\" /></a>
 
-also ![an equation using URL encoding](https://latex.codecogs.com/gif.latex?%5Clarge%20%5Cmathrm%7Bminimize%20%7D%20%5C%2C%20%5Csum_i%20%5Cleft%7C%201-%5Cfrac%7BC_i%7D%7BC_%7Bo%2Ci%7D%7D%20%5Cright%7C)
+or without the hyperlink: ![an equation using URL encoding](https://latex.codecogs.com/gif.latex?%5Clarge%20%5Cmathrm%7Bminimize%20%7D%20%5C%2C%20%5Csum_i%20%5Cleft%7C%201-%5Cfrac%7BC_i%7D%7BC_%7Bo%2Ci%7D%7D%20%5Cright%7C)
+
+![mm_equation](https://latex.codecogs.com/gif.latex?%5Clarge%20v_%7Bo%2Cj%7D%20%3D%20k_%7Bcat%7D%20%5Ccdot%20E%20%5Ccdot%20%5Cbigg%20%28%20%5Cfrac%7BC_1%7D%7BC_1%20&plus;%20K_%7Bm%2C1%7D%7D%20%5Cbigg%20%29%20%5Ccdot%20%5Cbigg%20%28%20%5Cfrac%7BC_2%7D%7BC_2%20&plus;%20K_%7Bm%2C2%7D%7D%20%5Cbigg%20%29%20%5Chdots%20%5Cbigg%20%28%20%5Cfrac%7BC_n%7D%7BC_n%20&plus;%20K_%7Bm%2Cn%7D%7D%20%5Cbigg%20%29)
 
 ## More techniques discussed
 
