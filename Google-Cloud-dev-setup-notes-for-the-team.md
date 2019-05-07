@@ -13,3 +13,4 @@
       * alternatively? `docker login`
   * Set up shell completion for Docker
       https://docs.docker.com/docker-for-mac/
+* (Optional) Try the [Cloud Code plug-in for IntelliJ](https://cloud.google.com/intellij/)
