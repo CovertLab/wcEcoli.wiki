@@ -5,7 +5,7 @@
 
   * set your credentials: `gcloud auth login`
   * set your project
-* Create a Docker ID on their website
+* Create a Docker ID [on their website](https://www.docker.com/)
 * Install Docker
   * Download Docker Desktop https://www.docker.com/products/docker-desktop
       or Docker Engine? https://www.docker.com/products/docker-engine
