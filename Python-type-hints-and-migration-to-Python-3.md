@@ -20,8 +20,24 @@ Batch programs [mypy](https://github.com/python/mypy/) and [pytest](https://gith
 [Typeshed](https://github.com/python/typeshed) is a repository for "stub" files that associate type definitions with existing libraries. It's bundled with PyCharm, mypy, and pytype. It does not have types for Numpy.
 
 ## Types for Numpy
-There are experimental [type stubs in the numpy repo](https://github.com/numpy/numpy-stubs) that defines types for `dtype` and `ndarray`.
+1. There are experimental [type stubs in the numpy repo](https://github.com/numpy/numpy-stubs) that define types for `dtype` and `ndarray`. This ndarray does not support dimensions or an element type.
 
-Q. Does it support ndarray dimensions or element types?
+```python
+def array(
+    object: object,
+    dtype: _DtypeLike = ...,
+    copy: bool = ...,
+    subok: bool = ...,
+    ndmin: int = ...,
+) -> ndarray: ...
+```
+
+2. There's an older but a bit more ambitious [numpy stub numpy-mypy](https://github.com/machinalis/mypy-data/tree/master/numpy-mypy). It provides types for `class ndarray` that supports an element type parameter (that is, `ndarray` is a generic type), and functions such as `np.array`:
+
+```python
+def array(object: Any, dtype: Any=None, copy: bool=True,
+          order: str=None, subok: bool=False,
+          ndmin: int=0) -> ndarray[Any]: ...
+```
 
 [TODO] Document how to install these stubs.
