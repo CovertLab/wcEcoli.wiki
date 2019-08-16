@@ -40,4 +40,8 @@ def array(object: Any, dtype: Any=None, copy: bool=True,
           ndmin: int=0) -> ndarray[Any]: ...
 ```
 
-[TODO] Document how to install these stubs.
+To install stub files:
+1. Copy them into a `stubs/` directory in the project.
+2. Mark a directory as a source root by choosing **Mark Directory as | Sources Root** from the context menu of the directory.
+
+(We can check in the stub files and the project setting.)
