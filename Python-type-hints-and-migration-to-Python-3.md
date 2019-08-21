@@ -20,28 +20,27 @@ Batch programs [mypy](https://github.com/python/mypy/) and [pytest](https://gith
 [Typeshed](https://github.com/python/typeshed) is a repository for "stub" files that associate type definitions with existing libraries. It's bundled with PyCharm, mypy, and pytype. It does not have types for Numpy.
 
 ## Types for Numpy
-1. There are experimental type stubs in the numpy repo [numpy-stubs](https://github.com/numpy/numpy-stubs) that define types for `dtype` and `ndarray`.
+
+There are experimental type stubs in the numpy repo [numpy-stubs](https://github.com/numpy/numpy-stubs)
+that define types for `dtype` and `ndarray`. It's not fancy but it does catch some mistakes and it
+improves PyCharm autocompletion. Hopefully the numpy team will improve these stubs, but numpy is more
+flexible with types than the type system is unlikely to handle.
+
+With this stub file, you can write type hints like `np.ndarray` and `np.ndarray[int]`.
+It doesn't have a way to express array shape so that still goes into a docstring.
 
 ```python
-def array(
-    object: object,
-    dtype: _DtypeLike = ...,
-    copy: bool = ...,
-    subok: bool = ...,
-    ndmin: int = ...,
-) -> ndarray: ...
+import numpy as np
+
+def f(a):
+    # type: (np.ndarray[float]) -> np.ndarray[int]
+    return np.asarray(a, dtype=int)
 ```
 
-2. There's an older numpy stub [numpy-mypy](https://github.com/machinalis/mypy-data/tree/master/numpy-mypy). It provides types for `class ndarray` that supports an element type parameter (that is, `ndarray` is a generic type), and functions such as `np.array`:
 
-```python
-def array(object: Any, dtype: Any=None, copy: bool=True,
-          order: str=None, subok: bool=False,
-          ndmin: int=0) -> ndarray[Any]: ...
-```
+The wcEcoli project includes numpy-stubs.
 
-To install stub files:
+To install more stub files:
 1. Copy them into a `stubs/` directory in the project.
-2. Mark a directory as a source root by choosing **Mark Directory as | Sources Root** from the context menu of the directory.
-
-(We can check in the stub files and the project setting.)
+2. Mark the `stubs/` directory as a source root in PyCharm by choosing **Mark Directory as | Sources Root**
+from the directory's context menu.
