@@ -1,7 +1,46 @@
 ## Migration to Python 3
 See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLdaIpPDNjKPQFtp7mBNfn7oTWK4Kct30/edit?usp=drivesdk) for our plan overview for migrating to Python 3 and adding mypy type hints to help catch problems in the migration and elsewhere (esp. with the string to unicode vs. bytes change).
 
-It looks like this:
+**TODO:** Specifically how to use type hints in Python 2 & 3 compatible code to catch problems with bytes vs. unicode strings?
+
+### Main References
+  * [style-guide.md#type-hints](https://github.com/CovertLab/wcEcoli/blob/master/docs/style-guide.md#type-hints) -- our notes on using Python type hints including numpy stubs.
+  * [Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html).
+  * [What's New in Python](https://docs.python.org/3.7/whatsnew/index.html).
+  * [The "six" compatibility library](https://pythonhosted.org/six/).
+  * [Python's "Future" conversion tool](http://python-future.org/automatic_conversion.html).
+
+### FYI: Additional References
+  * [Why Python 3 exists](https://snarky.ca/why-python-3-exists/)
+    * Text vs. binary data in Python 2 is an error prone mess. Mixing encoded and unencoded text is unreliable and confusing, e.g. both `str` and `unicode` types have `.encode()` and `.decode()` methods. Python predates the Unicode standard. Inconsistent unicode handling, e.g. in a script vs. interactive interpreter; also `open().read()`.
+    * Python 3 fixes that problem by separating unicode text from binary bytes as separate types. The new scheme is the "Unicode sandwich," "bytes in I/O; unicode in all the app code in between." However, the Python team threw in a lot of other incompatible changes. Big mistake! They won't do that again.
+  * [The Unicode HOWTO](https://docs.python.org/3.7/howto/unicode.html#unicode-howto).
+  * [Nick Coghlan's Python Notes](http://python-notes.curiousefficiency.org/en/latest/python3/index).
+  * [The Story of Python 2 and 3](https://linuxacademy.com/blog/linux/the-story-of-python-2-and-3/).
+  * [Ned Batchelder’s Pragmatic Unicode talk/essay](https://nedbatchelder.com/text/unipain.html)
+  * [Supporting Python 3: An in-depth guide](http://python3porting.com/).
+  * [differences](http://python3porting.com/differences.html).
+  * [@twouters’s old TransitionToPython3 wiki](https://wiki.corp.google.com/twiki/bin/view/Main/TransitionToPython3).
+  * [What's New in Python for really comprehensive and exhaustive documentation about all language changes since Python 2.7](https://docs.python.org/3/whatsnew/index.html).
+  * [Conservative Python 3 Porting Guide.](https://portingguide.readthedocs.io/en/latest/).
+  * From Dropbox, [Incrementally migrating over one million lines of code from Python 2 to Python 3](https://blogs.dropbox.com/tech/2019/02/incrementally-migrating-over-one-million-lines-of-code-from-python-2-to-python-3/)
+    * Don't use unicode literals.
+    * Use Mypy type checks, unit tests, and `Py2 -3` in CI to check for backsliding esp. on unicode/bytes types.
+  * [Python 3 for Scientists](https://python-3-for-scientists.readthedocs.io/en/latest/).
+
+## Strategy
+
+  * Adopt all the `__future__` imports. Division is the challenging one.
+  * Adopt Python 3 compatible libraries.
+  * Convert to Python 3 compatible syntax.
+  * Use a checker tool in CI to catch backsliding.
+  * Use a tool like "future" to do much of the conversion, incrementally. Let everyone know as we ratchet up the Python 3 compatibility.
+  * Drop support for Python 2.
+  * Phase out use of the "six" compatibility library.
+
+
+## Type hints
+Type hints look like this:
 
 ```python
 def emphasize(message):
@@ -10,7 +49,6 @@ def emphasize(message):
   return message + '!'
 ```
 
-## Type hints
 A few type hints -- esp. one per function definition -- can go a long way to catching problems and documenting types.
 
 [PyCharm](https://www.jetbrains.com/help/pycharm/type-hinting-in-product.html) checks types interactively, while you edit. You don't need any other tools to check types. See [Python Type Checking (Guide)](https://realpython.com/python-type-checking/).
