@@ -7,6 +7,7 @@ Cython does a lot for you but it gets tricky to use, perhaps because it combines
 * [Cython docs](http://docs.cython.org/en/latest/index.html)
 * [Cython Changelog](http://docs.cython.org/en/latest/src/changes.html)
 * Blog posts like [What's new in Cython 0.29?](http://blog.behnel.de/posts/whats-new-in-cython-029.html) reveal a lot that isn't in the docs.
+* Packaging for distribution [Python](https://packaging.python.org), [distutils](https://docs.python.org/3/distutils/index.html), and [Cython](https://cython.readthedocs.io/en/latest/src/userguide/source_files_and_compilation.html#distributing-cython-modules).
 
 
 ## How to think about the Cython language
