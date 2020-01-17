@@ -4,14 +4,25 @@ Jobs tested everyday (output is saved to $PI_SCRATCH/wc_ecoli/...):
 - daily_build - 25 gens in basal condition and nosetests (performance)
 - with_aa - 8 gens in with amino acid condition
 - anaerobic - 8 gens in anaerobic condition
+- optional features
+  - 8 gens in basal with no tRNA charging
+  - 8 gens in basal with ppGpp regulation
+  - 2 gens in basal for fathom data generation
+
 
 Whenever a pull request is submitted (or committed to) or a commit is added to master, 2 gens in basal condition will run and nosetests (smalltest) will be run.  Analysis plots and simulation output are not saved for these tests.
 
-To access log output for each of the runs you need to ssh with port forwarding:
+To access log output for each of the runs you need to ssh with port forwarding  First, find the login node with the port available by finding the Jenkins job comment on Sherlock with an squeue command and example output below:
 
-    ssh <username>@ln05.sherlock.stanford.edu -L 4242:localhost:4242
+    $ squeue -p mcovert -o '%j %k'
+    NAME COMMENT
+    jenkins sh-ln04
 
-Then simply go to [localhost:4242](http://localhost:4242) in a browser on your computer.
+Then ssh to the login node shown under COMMENT:
+
+    ssh <username>@sh-ln04 -L 4242:localhost:4242
+
+Finally, simply go to [localhost:4242](http://localhost:4242) in a browser on your computer.
 
 If this doesn't work, it is possible that the port from the compute node is not being properly forwarded to the login node.  You can work around it by running a job on the same compute node that Jenkins is running on. First look for the compute node that Jenkins is running on in the output of:
 
