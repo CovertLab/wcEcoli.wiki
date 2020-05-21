@@ -6,7 +6,7 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 ### Main References
   * [style-guide.md#type-hints](https://github.com/CovertLab/wcEcoli/blob/master/docs/style-guide.md#type-hints) -- our notes on using Python type hints including numpy stubs.
   * [Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html).
-  * [What's New in Python](https://docs.python.org/3.7/whatsnew/index.html).
+  * [What's New in Python](https://docs.python.org/3.9/whatsnew/index.html).
   * [The "six" compatibility library](https://pythonhosted.org/six/).
   * [Python's "Future" conversion tool](http://python-future.org/automatic_conversion.html).
 
