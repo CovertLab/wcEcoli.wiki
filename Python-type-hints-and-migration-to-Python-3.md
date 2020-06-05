@@ -65,17 +65,16 @@ Batch programs [mypy](https://github.com/python/mypy/) and [pytest](https://gith
 
 There are experimental type stubs in the numpy repo [numpy-stubs](https://github.com/numpy/numpy-stubs)
 that define types for `dtype` and `ndarray`. It's not fancy but it does catch some mistakes and it
-improves PyCharm autocompletion. Hopefully the numpy team will improve these stubs, but numpy is more
-flexible with types than the type system is unlikely to handle.
+improves PyCharm autocompletion. The numpy team might improve these stubs but numpy, scipy, and matplotlib use types more flexibly than type checker tools can handle.
 
-With this stub file, you can write type hints like `np.ndarray` and `np.ndarray[int]`.
-It doesn't have a way to express array shape so that still goes into a docstring.
+With this stub file, you can write type hints like `np.ndarray` <s>and `np.ndarray[int]`</s>.
+It has no way to express the element type or array shape so use docstrings for that.
 
 ```python
 import numpy as np
 
 def f(a):
-    # type: (np.ndarray[float]) -> np.ndarray[int]
+    # type: (np.ndarray]) -> np.ndarray
     return np.asarray(a, dtype=int)
 ```
 
@@ -83,6 +82,5 @@ def f(a):
 The wcEcoli project includes numpy-stubs.
 
 To install more stub files:
-1. Copy them into a `stubs/` directory in the project.
-2. Mark the `stubs/` directory as a source root in PyCharm by choosing **Mark Directory as | Sources Root**
-from the directory's context menu.
+1. Copy them into the `stubs/` directory in the project.
+2. <s>Mark the `stubs/` directory as a source root in PyCharm.</s>
