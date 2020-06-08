@@ -1,8 +1,6 @@
 ## Migration to Python 3
 See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLdaIpPDNjKPQFtp7mBNfn7oTWK4Kct30/edit?usp=drivesdk) for our plan overview for migrating to Python 3 and adding mypy type hints to help catch problems in the migration and elsewhere (esp. with the string to unicode vs. bytes change).
 
-**TODO:** Specifically how to use type hints in Python 2 & 3 compatible code to catch problems with bytes vs. unicode strings?
-
 ## String types
 
 |                                                 | Python 2                                | Python 2+3       | Python 3      |
