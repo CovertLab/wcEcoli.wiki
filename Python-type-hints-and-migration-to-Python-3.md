@@ -13,6 +13,8 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 | six.text_type                                   | unicode                                 | six.text_type    | str           |
 | String = Union[str, Text] # type alias          | unicode or str [or bytes]               | a text string    | str           |
 
+* See [Six: Python 2 and 3 Compatibility Library](https://six.readthedocs.io/).
+
 
 ## Dict access
 
