@@ -32,6 +32,7 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 |                    | d.itervalues()                                      | six.itervalues(d)                                                | iter(d.values())                                    |
 |                    | d.iteritems()                                       | six.iteritems(d)                                                 | iter(d.items())                                     |
 
+* See [PEP 469 -- Migration of dict iteration code to Python 3](https://www.python.org/dev/peps/pep-0469/).
 * "Snapshot as a list" takes more RAM but isn't always slower and it lets you modify the dict while iterating through the snapshot. Even when it is slower, that might not matter in a unit test or a development utility.
 * A dictionary "View" has set operations, `in`, `iter`, and `reversed` iter. It's Iterable, which means it can construct an iterator on demand, and in that sense it can be iterated multiple times although each iterator is one-shot. While iterating, it can handle dict value changes but not size changes.
 * Stop using the `d.iterxyz()` methods. They aren't in Python 3 since the View methods fill that role and more. Most code (like `for...in`) that needs an Iterator will accept an Iterable. If you really need to pass an Iterator to a function, then call e.g. `iter(a_view)`.
