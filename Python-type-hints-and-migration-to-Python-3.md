@@ -5,7 +5,7 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 
 |                                                 | Python 2                                | Python 2+3       | Python 3      |
 |-------------------------------------------------|-----------------------------------------|------------------|---------------|
-| basestring                                      | basestring # superclass of str, unicode | --               | --            |
+| basestring                                      | basestring                              | --               | --            |
 | unicode                                         | unicode                                 | --               | --            |
 | typing.Text                                     | unicode                                 | typing.Text      | str           |
 | typing.AnyStr # any type of string but not mixed | typing.AnyStr                           | typing.AnyStr    | typing.AnyStr |
