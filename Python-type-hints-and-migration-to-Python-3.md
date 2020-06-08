@@ -18,19 +18,23 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 
 |                    | Python 2                                            | Python 2+3                                                       | Python 3                                            |
 |--------------------|-----------------------------------------------------|------------------------------------------------------------------|-----------------------------------------------------|
-| test a key         | key in d d.has_key(key)                             | key in d                                                         | key in d                                            |
+| test a key         | key in d<br>d.has_key(key)     | key in d           | key in d                                            |
 |                    |                                                     |                                                                  |                                                     |
-| snapshot as a list | d.keys() list(d)                                    | list(d)                                                          | list(d.keys()) list(d)                              |
-|                    | d.values()  list(d.values())  # uses more CPU & RAM | list(six.viewvalues(d))  list(d.values())  # uses more CPU & RAM | list(d.values())                                    |
-|                    | d.items()  list(d.item())  # uses more CPU & RAM    | list(six.viewitems(d))  list(d.items())  # uses more CPU & RAM   | list(d.items())                                     |
+| snapshot as a list | list(d)<br>d.keys()            | list(d)            | list(d)<br>list(d.keys())                              |
+|                    | d.values()<br>list(d.values()) # extra list copy | list(six.viewvalues(d))<br>list(d.values()) | list(d.values())                                    |
+|                    | d.items()<br>list(d.items()) # extra list copy   | list(six.viewitems(d))<br>list(d.items())    | list(d.items())                                     |
 |                    |                                                     |                                                                  |                                                     |
-| iterable view      | d.viewkeys()                                        | six.viewkeys(d)                                                  | d.keys() d  # if the context will call iter() on it |
+| iterable view      | d.viewkeys()                                        | six.viewkeys(d)                                                  | d.keys()<br>d  # if the context will call iter() on it |
 |                    | d.viewvalues()                                      | six.viewvalues(d)                                                | d.values()                                          |
 |                    | d.viewitems()                                       | six.viewitems(d)                                                 | d.items()                                           |
 |                    |                                                     |                                                                  |                                                     |
-| iterator           | for key in d: ...  iter(d) d.iterkeys()             | for key in d: ...  iter(d) six.iterkeys(d)                       | for key in d: ...  iter(d) iter(d.keys())           |
+| iterator           | for key in d: ...<br>iter(d)<br>d.iterkeys()        | for key in d: ...<br>iter(d)<br>six.iterkeys(d)                       | for key in d: ...<br>iter(d)<br>iter(d.keys())           |
 |                    | d.itervalues()                                      | six.itervalues(d)                                                | iter(d.values())                                    |
 |                    | d.iteritems()                                       | six.iteritems(d)                                                 | iter(d.items())                                     |
+
+* "Snapshot as a list" takes more RAM but isn't always slower and it lets you modify the dict while iterating through the snapshot. Even when it is slower, that might not matter in a unit test or a development utility.
+* A dictionary "View" has set operations, `in`, `iter`, and `reversed` iter. It's Iterable, which means it can construct an iterator on demand, and in that sense it can be iterated multiple times although each iterator is one-shot. While iterating, it can handle dict value changes but not size changes.
+* Stop using the `d.iterxyz()` methods. They aren't in Python 3 since the View methods fill that role and more. Most code (like `for...in`) that needs an Iterator will accept an Iterable. If you really need to pass an Iterator to a function, then call e.g. `iter(a_view)`.
 
 
 ### Main References
