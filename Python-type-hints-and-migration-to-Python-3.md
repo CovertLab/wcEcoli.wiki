@@ -3,6 +3,38 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 
 **TODO:** Specifically how to use type hints in Python 2 & 3 compatible code to catch problems with bytes vs. unicode strings?
 
+## String types
+
+|                                                 | Python 2                                | Python 2+3       | Python 3      |
+|-------------------------------------------------|-----------------------------------------|------------------|---------------|
+| basestring                                      | basestring # superclass of str, unicode | --               | --            |
+| unicode                                         | unicode                                 | --               | --            |
+| typing.Text                                     | unicode                                 | typing.Text      | str           |
+| typing.AnyStr # any type of string but not mixed | typing.AnyStr                           | typing.AnyStr    | typing.AnyStr |
+| six.string_types # for instanceof()             | (basestring,)                           | six.string_types | (str,)        |
+| six.text_type                                   | unicode                                 | six.text_type    | str           |
+| String = Union[str, Text] # type alias          | unicode or str [or bytes]               | a text string    | str           |
+
+
+## Dict access
+
+|                    | Python 2                                            | Python 2+3                                                       | Python 3                                            |
+|--------------------|-----------------------------------------------------|------------------------------------------------------------------|-----------------------------------------------------|
+| test a key         | key in d d.has_key(key)                             | key in d                                                         | key in d                                            |
+|                    |                                                     |                                                                  |                                                     |
+| snapshot as a list | d.keys() list(d)                                    | list(d)                                                          | list(d.keys()) list(d)                              |
+|                    | d.values()  list(d.values())  # uses more CPU & RAM | list(six.viewvalues(d))  list(d.values())  # uses more CPU & RAM | list(d.values())                                    |
+|                    | d.items()  list(d.item())  # uses more CPU & RAM    | list(six.viewitems(d))  list(d.items())  # uses more CPU & RAM   | list(d.items())                                     |
+|                    |                                                     |                                                                  |                                                     |
+| iterable view      | d.viewkeys()                                        | six.viewkeys(d)                                                  | d.keys() d  # if the context will call iter() on it |
+|                    | d.viewvalues()                                      | six.viewvalues(d)                                                | d.values()                                          |
+|                    | d.viewitems()                                       | six.viewitems(d)                                                 | d.items()                                           |
+|                    |                                                     |                                                                  |                                                     |
+| iterator           | for key in d: ...  iter(d) d.iterkeys()             | for key in d: ...  iter(d) six.iterkeys(d)                       | for key in d: ...  iter(d) iter(d.keys())           |
+|                    | d.itervalues()                                      | six.itervalues(d)                                                | iter(d.values())                                    |
+|                    | d.iteritems()                                       | six.iteritems(d)                                                 | iter(d.items())                                     |
+
+
 ### Main References
   * [style-guide.md#type-hints](https://github.com/CovertLab/wcEcoli/blob/master/docs/style-guide.md#type-hints) -- our notes on using Python type hints including numpy stubs.
   * [Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html).
