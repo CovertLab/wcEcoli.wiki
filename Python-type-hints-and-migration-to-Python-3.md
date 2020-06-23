@@ -67,12 +67,13 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 
 ## Strategy
 
+  * Set PyCharm's inspector to check compatibility with Python 2.7 and 3.8.
+    * Preferences/Editor/Inspections/Python/Code compatibility inspection/Options: Check for compatibility with 2.7, 3.8, 3.9
   * Adopt all the `__future__` imports.
     * Division is the challenging one. It's mostly in use already, with the big exception that `wholecell/utils/units.py` has truediv turned off for its callers due to [Issue #433](https://github.com/CovertLab/wcEcoli/issues/433).
   * Adopt Python 3 compatible libraries.
-    * The pips should now be Python 3 compatible, but they aren't all clearly marked that way.
     * Finish adopting `subprocess32` in place of `subprocess`. It's a back-port of the Python 3 `subprocess` with improvements and bug fixes in process launching.
-  * Incrementally convert to Python 3 compatible syntax and semantics. Use a tool like "future" to do much of the conversion. As we ratchet up the Python 3 compatibility, let everyone know and update the checker tool configuration.
+  * Incrementally convert to Python 3 compatible syntax and semantics. Use a tool like "python-modernize" to do much of the conversion. As we ratchet up the Python 3 compatibility, let everyone know and update the checker tool configuration.
     * Use a checker tool in CI to catch backsliding on Python 3 compatibility changes.
   * Add type hints, esp. for the `str`, `bytes`, `unicode`, and `basestring` types and the `AnyStr` type hint.
     * Add a type checker in CI (see below).
