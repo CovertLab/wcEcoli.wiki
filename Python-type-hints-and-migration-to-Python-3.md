@@ -22,7 +22,7 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 |--------------------|-----------------------------------------------------|------------------------------------------------------------------|-----------------------------------------------------|
 | test a key         | key in d<br>d.has_key(key)     | key in d           | key in d                                            |
 |                    |                                                     |                                                                  |                                                     |
-| snapshot as a list | list(d)<br>d.keys()            | list(d)            | list(d)<br>list(d.keys())                              |
+| snapshot as a list | list(d)<br>d.keys()<br>list(d.keys()) # extra list copy            | list(d)            | list(d)<br>list(d.keys())                              |
 |                    | d.values()<br>list(d.values()) # extra list copy | list(six.viewvalues(d))<br>list(d.values()) | list(d.values())                                    |
 |                    | d.items()<br>list(d.items()) # extra list copy   | list(six.viewitems(d))<br>list(d.items())    | list(d.items())                                     |
 |                    |                                                     |                                                                  |                                                     |
@@ -30,9 +30,9 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 |                    | d.viewvalues()                                      | six.viewvalues(d)                                                | d.values()                                          |
 |                    | d.viewitems()                                       | six.viewitems(d)                                                 | d.items()                                           |
 |                    |                                                     |                                                                  |                                                     |
-| iterator           | for key in d: ...<br>iter(d)<br>d.iterkeys()        | for key in d: ...<br>iter(d)<br>six.iterkeys(d)                       | for key in d: ...<br>iter(d)<br>iter(d.keys())           |
-|                    | d.itervalues()                                      | six.itervalues(d)                                                | iter(d.values())                                    |
-|                    | d.iteritems()                                       | six.iteritems(d)                                                 | iter(d.items())                                     |
+| iterator           | for key in d: ...<br>iter(d)<br>d.iterkeys()        | for key in d: ...<br>iter(d)<br># six.iterkeys(d)                       | for key in d: ...<br>iter(d)<br>iter(d.keys())           |
+|                    | d.itervalues()                                      | # six.itervalues(d)                                              | iter(d.values())                                    |
+|                    | d.iteritems()                                       | # six.iteritems(d)                                               | iter(d.items())                                     |
 
 * See [PEP 469 -- Migration of dict iteration code to Python 3](https://www.python.org/dev/peps/pep-0469/).
 * "Snapshot as a list" takes more RAM but isn't always slower and it lets you modify the dict while iterating through the snapshot. Even when it is slower, that might not matter in a unit test or a development utility.
