@@ -75,7 +75,7 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
   * Incrementally convert to Python 3 compatible syntax and semantics. Use a tool like "future" to do much of the conversion. As we ratchet up the Python 3 compatibility, let everyone know and update the checker tool configuration.
     * Use a checker tool in CI to catch backsliding on Python 3 compatibility changes.
   * Add type hints, esp. for the `str`, `bytes`, `unicode`, and `basestring` types and the `AnyStr` type hint.
-    * Add a type checker in CI, most likely [pytest](https://github.com/google/pytype) (see below).
+    * Add a type checker in CI (see below).
   * Drop support for Python 2.
   * Phase out use of the "six" compatibility library.
 
@@ -92,9 +92,9 @@ def emphasize(message):
 
 A few type hints -- esp. one per function definition -- can go a long way to catching problems and documenting types.
 
-[PyCharm](https://www.jetbrains.com/help/pycharm/type-hinting-in-product.html) checks types interactively, while you edit. You don't need any other tools to check types. See [Python Type Checking (Guide)](https://realpython.com/python-type-checking/).
+[PyCharm](https://www.jetbrains.com/help/pycharm/type-hinting-in-product.html) checks types interactively while you edit. You don't need any other tools to check types. See [Python Type Checking (Guide)](https://realpython.com/python-type-checking/).
 
-Batch programs [mypy](https://github.com/python/mypy/) and [pytest](https://github.com/google/pytype) are other ways to check types, particularly in Continuous Integration builds (CI).
+Batch programs [mypy](https://github.com/python/mypy/) and [pytest](https://github.com/google/pytype) are other ways to check types, particularly in Continuous Integration builds (CI). (pytest does not yet support Python 3.7 or 3.8.)
 
 [Typeshed](https://github.com/python/typeshed) is a repository for "stub" files that associate type definitions with existing libraries. It's bundled with PyCharm, mypy, and pytype. It does not have types for Numpy.
 
