@@ -1,6 +1,30 @@
 ## Migration to Python 3
 See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLdaIpPDNjKPQFtp7mBNfn7oTWK4Kct30/edit?usp=drivesdk) for our plan overview for migrating to Python 3 and adding mypy type hints to help catch problems in the migration and elsewhere (esp. with the string to unicode vs. bytes change).
 
+
+## Overview: Making things compatible with both Python 2 and 3
+
+* `from __future__ import absolute_import, division, print_function` in every non-empty source file
+* Syntax, e.g. `raise ValueError('RNAP protein counts must be positive.')`
+* String types, `string.encode('utf-8')`, `bytestring.decode('utf-8')`
+* Dict accessors, `range()`, `zip()`
+* I/O
+* Moved & combined packages, `six.moves.cPickle`, `six.moves.zip`
+* `def __next__(self)`, `__hash__`, `__matmul__`
+* The `time` package has better clock functions replacing `time.clock()`; see `wholecell.utils.py3`
+* Numpy structured fields of type `'a'` or `'S'` contain 8-bit NUL-terminated `bytes`; switch to `'U'`
+
+### Test that the changes didn't break anything
+
+* pytest
+* mypy type checks (now done in CI)
+* PyCharm inspections (set to check for compatibility with 2.7 and 3.8)
+* Compare parca outputs and sim outputs
+* Review analysis plots
+
+Recommended: Add `assert` statements, `pytest` cases, and type hints.
+
+
 ## String types
 
 |                                                 | Python 2                                | Python 2+3       | Python 3      |
