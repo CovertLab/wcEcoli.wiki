@@ -65,11 +65,12 @@ Recommended: Add `assert` statements, `pytest` cases, and type hints.
 
 
 ### Main References
-  * [style-guide.md#type-hints](https://github.com/CovertLab/wcEcoli/blob/master/docs/style-guide.md#type-hints) -- our notes on using Python type hints including numpy stubs.
+  * [style-guide.md#type-hints](https://github.com/CovertLab/wcEcoli/blob/master/docs/style-guide.md#type-hints) -- our notes on using Python type hints including numpy stubs. [Note: The *.md docs need updating about the type hint `np.ndarray` (no `[element_type]`) and about building your python runtime environment.]
   * [Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html).
   * [What's New in Python](https://docs.python.org/3.9/whatsnew/index.html).
   * [The "six" compatibility library](https://six.readthedocs.io/).
-  * [Python's "Future" conversion tool](http://python-future.org/automatic_conversion.html).
+  * [The mypy type checker](https://mypy.readthedocs.io/en/stable/)
+  * [The Python-Modernize conversion tool](https://python-modernize.readthedocs.io/en/latest/).
 
 ### FYI: Additional References
   * [Why Python 3 exists](https://snarky.ca/why-python-3-exists/)
