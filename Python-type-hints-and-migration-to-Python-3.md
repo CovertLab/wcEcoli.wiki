@@ -13,6 +13,8 @@ See [these Google Slides](https://docs.google.com/presentation/d/1xwVHjpQsRTGLda
 * `def __next__(self)`, `__hash__`, `__matmul__`
 * The `time` package has better clock functions replacing `time.clock()`; see `wholecell.utils.py3`
 * Numpy structured fields of type `'a'` or `'S'` contain 8-bit NUL-terminated `bytes`; switch to `'U'`
+* and more...
+* a bunch of the changes were made by the [Python-Modernize tool](https://python-modernize.readthedocs.io/en/latest/) **but** reject some of its edits like making a list from an iterable before iterating it
 
 ### Test that the changes didn't break anything
 
