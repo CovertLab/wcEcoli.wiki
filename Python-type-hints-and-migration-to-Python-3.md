@@ -112,7 +112,7 @@ It has no way to express the element type or array shape so use docstrings for t
 import numpy as np
 
 def f(a):
-    # type: (np.ndarray]) -> np.ndarray
+    # type: (np.ndarray) -> np.ndarray
     return np.asarray(a, dtype=int)
 ```
 
