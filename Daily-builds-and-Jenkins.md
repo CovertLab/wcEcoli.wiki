@@ -7,6 +7,7 @@ Jobs tested everyday (output is saved to $PI_SCRATCH/wc_ecoli/...):
 - optional features
   - 8 gens in basal with no tRNA charging
   - 8 gens in basal with ppGpp regulation
+  - 8 gens in basal with superhelical density calculation 
   - 2 gens in basal for fathom data generation
 
 
