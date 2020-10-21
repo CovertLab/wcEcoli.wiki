@@ -158,7 +158,7 @@ To install more stub files:
 * `class C(metaclass=abc.ABCMeta):`
 * `matrix_A @ matrix_B`  # matrix multiply
 * `f'{name=} {len(name)=}'`
-* `{**x, **y}`  # unlimited * and ** unpacking
+* `{**x, **y}`, `[*l, '=', *l]`  # unlimited `*` and `**` unpacking
 * dictionaries are kept in insertion order
 * `nonlocal x`
 * `breakpoint()`
