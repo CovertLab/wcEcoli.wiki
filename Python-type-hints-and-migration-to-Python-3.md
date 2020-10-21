@@ -149,3 +149,22 @@ The wcEcoli project includes numpy-stubs.
 To install more stub files:
 1. Copy them into the `stubs/` directory in the project.
 2. <s>Mark the `stubs/` directory as a source root in PyCharm.</s>
+
+
+## A short list of Nifty Python 3 features
+
+* `class C:`  # simpler than class C(object):
+* `super().__init__()`  # simpler than `super(C, self).__init__()`
+* `class C(metaclass=abc.ABCMeta):`
+* `matrix_A @ matrix_B`  # matrix multiply
+* `f'{name=} {len(name)=}'`
+* `{**x, **y}`  # unlimited * and ** unpacking
+* dictionaries are kept in insertion order
+* `nonlocal x`
+* `breakpoint()`
+* UTF-8 source code and Unicode identifiers
+* `math.inf`, `math.nan`, `math.isclose()`, ...
+* Regex match object `mo['name']` ≡ `mo.group('name')`
+* New IO model, fast `os.scandir()`
+* multiprocessing improvements
+* `__iter__ = None`  # declare that a special method is unavailable
