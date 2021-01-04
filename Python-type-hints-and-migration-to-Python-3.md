@@ -79,7 +79,6 @@ Recommended: Add `assert` statements, `pytest` cases, and type hints.
     * Text vs. binary data in Python 2 is error prone. Mixing encoded and unencoded text is unreliable and confusing, e.g. both `str` and `unicode` types have `.encode()` and `.decode()` methods. Python predates the Unicode standard. Inconsistent unicode handling, e.g. in a script vs. interactive interpreter; also `open().read()`.
     * Python 3 fixes that problem by distinguishing unicode text from binary bytes as separate types. The new approach is known the "Unicode sandwich": "use bytes in I/O; unicode in all the app code in between." However, the Python team threw in a lot of other incompatible changes. Big mistake!
   * [The Unicode HOWTO](https://docs.python.org/3.7/howto/unicode.html#unicode-howto).
-  * [Nick Coghlan's Python Notes](http://python-notes.curiousefficiency.org/en/latest/python3/index).
   * [The Story of Python 2 and 3](https://linuxacademy.com/blog/linux/the-story-of-python-2-and-3/).
   * [Ned Batchelder’s Pragmatic Unicode talk/essay](https://nedbatchelder.com/text/unipain.html)
   * [Supporting Python 3: An in-depth guide](http://python3porting.com/).
@@ -169,7 +168,7 @@ To install more stub files:
 * multiprocessing improvements
 * `__iter__ = None`  # declare that a special method is unavailable
 
-## Python 3.9 features -- future, WCM is currently on Python 3.8
+## Python 3.9 features (future, WCM is currently on Python 3.8)
 
 * String methods `s.removeprefix('test_')` and `s.removesuffix(' end')`.
 * Dictionary union `d1 | d2`, with entries in `d2` overriding those in `d1`. Also `d1 |= d2`. These complement `dict.update` and `{**d1, **d2}` ways to merge dictionaries.
