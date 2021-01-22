@@ -168,6 +168,20 @@ To install more stub files:
 * multiprocessing improvements
 * `__iter__ = None`  # declare that a special method is unavailable
 
+## Python 3.7 features
+
+* [dataclasses](https://docs.python.org/3/whatsnew/3.7.html#dataclasses).
+* context variables, which are like thread-local variables that support asynchronous code correctly.
+* nanosecond resolution time functions.
+* `datetime.fromisoformat()`.
+* `Process.close()` method.
+
+## Python 3.8 features
+
+* `:=` assignment expression: `if (n := len(a)) > 10: ...`
+* Positional-only parameters: `def f(a, b, /, c, d): ...`
+* "=" format in f-strings: `print(f'{variable=})' for quick debugging printouts.
+
 ## Python 3.9 features (future, WCM is currently on Python 3.8)
 
 * String methods `s.removeprefix('test_')` and `s.removesuffix(' end')`.
