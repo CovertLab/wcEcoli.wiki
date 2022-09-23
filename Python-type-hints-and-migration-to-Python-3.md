@@ -181,10 +181,3 @@ To install more stub files:
 * `:=` assignment expression: `if (n := len(a)) > 10: ...`
 * Positional-only parameters: `def f(a, b, /, c, d): ...`
 * "=" format in f-strings: `print(f'{variable=})' for quick debugging printouts.
-
-## Python 3.9 features (future, WCM is currently on Python 3.8)
-
-* String methods `s.removeprefix('test_')` and `s.removesuffix(' end')`.
-* Dictionary union `d1 | d2`, with entries in `d2` overriding those in `d1`. Also `d1 |= d2`. These complement `dict.update` and `{**d1, **d2}` ways to merge dictionaries.
-* The standard collections like `list` now work for generic type hints like `list[int]`, meaning the same as `List[int]`. The duplicate collection hierarchy was added for backwards-compatibility.
-* Python 3.9 is built on a new PEG parser. Presumably there's a new parser module to call it for your own grammars.
