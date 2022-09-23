@@ -182,4 +182,4 @@ To install more stub files:
 * Positional-only parameters: `def f(a, b, /, c, d): ...`
 * "=" format in f-strings: `print(f'{variable=})' for quick debugging printouts.
 
-Also see [Python changes since 3.8 (summary)](../Python-changes-since-3.8-(summary)).
+Also see [Python changes since 3.8 (summary)](Python-changes-since-3.8-(summary)).
