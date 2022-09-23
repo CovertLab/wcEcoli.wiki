@@ -95,7 +95,7 @@ Precise line numbers for debugging and other tools.
 * Add `@typing.final` which marks a method or class as final, i.e. can't be overridden.
 
 ### Speedups
-    * 10-60% faster execution (avg 25% on the standard benchmark suite) than CPython 3.10 due to many improvements including adaptive bytecodes, "zero-cost" exceptions, faster startup, faster calls from Python code to Python functions (can also recurse deeper since it doesn't add to the C statck), faster regex matching. See https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython and https://docs.python.org/3.11/whatsnew/3.11.html#optimizations
+* 10-60% faster execution (avg 25% on the standard benchmark suite) than CPython 3.10 due to many improvements including adaptive bytecodes, "zero-cost" exceptions, faster startup, faster calls from Python code to Python functions (can also recurse deeper since it doesn't add to the C statck), faster regex matching. See https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython and https://docs.python.org/3.11/whatsnew/3.11.html#optimizations
 
 ### Deprecations
 * PEP 594: Removing modules from the standard library.
