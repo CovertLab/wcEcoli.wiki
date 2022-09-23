@@ -181,3 +181,5 @@ To install more stub files:
 * `:=` assignment expression: `if (n := len(a)) > 10: ...`
 * Positional-only parameters: `def f(a, b, /, c, d): ...`
 * "=" format in f-strings: `print(f'{variable=})' for quick debugging printouts.
+
+Also see [Python changes since 3.8 (summary)](../Python-changes-since-3.8-(summary)).
