@@ -28,7 +28,7 @@ A security improvement in `int` <-> `str` conversions.
 
 ### Compatibility issues
   * => Use the `-W default` or `-W error` CLI option to check for DeprecationWarning in your code since various Python 2 backward compatibility details are being removed after Python 3.9. (Warnings Filter can be used to ignore warnings from third-party code.)
-  * => collections.* aliases to collections.abc.* (wcEcoli uses collections.Mapping & collections.Mapping) will be removed in Python 3.10.
+  * => The `collections.*` aliases to `collections.abc.*` will be removed in Python 3.10. wcEcoli uses `collections.Mapping` and `collections.Mapping`.
   * `__import__()` now raises ImportError instead of ValueError.
   * => The `__file__` attribute of the `__main__` module is now an absolute path.
   * => `"".replace("", s, n)` returns `s` instead of an empty string for all non-zero `n`, consistent with `"".replace("", s)`. Ditto for bytes and bytearray objects.
