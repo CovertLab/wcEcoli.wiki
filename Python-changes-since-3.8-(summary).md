@@ -11,18 +11,17 @@ A security improvement in `int` <-> `str` conversions.
 * Type hinting allowed standard collection types, e.g. `list[str]`.
 * Any valid expression can now be used as a decorator.
 * `str.removeprefix(prefix)` and `str.removesuffix(suffix)` methods.
-* PEP 593, Flexible function and variable annotations.
+* [PEP 593](https://peps.python.org/pep-0593/), Flexible function and variable annotations. `typing.Annotated` type to decorate existing types with context-specific metadata.
 * Add `os.pidfd_open()` which allows process management without races and signals.
 * CPython now uses a PEG parser.
 * The IANA Time Zone Database is now in the standard library in the zoneinfo module.
 * New `zoneinfo` (time zone) module and `graphlib` module (topo-sort).
 * `math.gcd()` now handles multiple arguments.
 * Added `random.Random.randbytes()`.
-* PEP 593 introduced an typing.Annotated type to decorate existing types with context-specific metadata.
 
 ### Speedups
-  * builtins (range, tuple, set, frozenset, list, dict, ...) use vectorcall;
-  * modules (_abc, audioop, _bz2, _codecs, _contextvars, _crypt, _functools, _json, _locale, math, operator, resource, time, _weakref) use multiphase initialization;
+  * builtins (`range`, `tuple`, `set`, `frozenset`, `list`, `dict`, ...) use vectorcall;
+  * modules (`_abc`, `audioop`, `_bz2`, `_codecs`, `_contextvars`, `_crypt`, `_functools`, `_json`, `_locale`, `math`, `operator`, `resource`, `time`, `_weakref`) use multiphase initialization;
   * fast access to module state from methods of C extension types;
   * GC doesn't block on resurrected objects.
 
@@ -45,17 +44,14 @@ A security improvement in `int` <-> `str` conversions.
     * [PEP 635](https://www.python.org/dev/peps/pep-0635) Motivation and Rationale
   * Parenthesized context managers are now officially allowed.
   * Better error messages.
-
   * `zip()` now has an optional strict flag to require that all the iterables have an equal length.
 Precise line numbers for debugging and other tools.
-
   * PEP 604, Allow writing union types as `X | Y` in type hints, `isinstance()`, and `issubclass()`.
   * PEP 613, Explicit Type Aliases: `MyType: TypeAlias = "ClassName"; y: TypeAlias = ClassName`.
   * PEP 612, Parameter Specification Variables: `typing.ParamSpec` and `typing.Concatenate`.
   * PEP 647, User-Defined Type Guards.
-
   * Add `int.bit_count()` method (the number of 1 bits).
-  * pprint.pprint() now accepts a new underscore_numbers keyword argument and it can pretty-print dataclasses.dataclass instances.
+  * `pprint.pprint()` now accepts a new underscore_numbers keyword argument and it can pretty-print dataclasses.dataclass instances.
   * Add `statistics.covariance()`, Pearson’s `.correlation()`, and simple `.linear_regression()` functions.
 
 ### Deprecations
@@ -63,7 +59,7 @@ Precise line numbers for debugging and other tools.
   * Any numeric literal immediately followed by one of keywords `and`, `else`, `for`, `if`, `in`, `is`, and `or` since these can be ambiguous, e.g. `0x1for`.
 
 ### Speedups
-  * Constructors str(), bytes() and bytearray() are faster.
+  * Constructors `str()`, `bytes()`, and `bytearray()` are faster.
   * Python starts faster.
   * Byte code speedups.
   * Faster bz2 / lzma / zlib (de)compressors.
@@ -99,7 +95,7 @@ Precise line numbers for debugging and other tools.
 
 ### Deprecations
 * PEP 594: Removing modules from the standard library.
-* PEP 624: Remove Py_UNICODE encoder APIs.
+* PEP 624: Remove `Py_UNICODE` encoder APIs.
 * PEP 670: Convert macros to functions in the Python C API.
 * PEP 594: The `chunk` module is deprecated and slated to be removed in version 3.13. `tablereader.py` uses it.
 * `typing.Text` (for Python 2/3 compatibility).
