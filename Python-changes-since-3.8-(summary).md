@@ -1,12 +1,12 @@
-## Python 3.8.10
+## Python [3.8.10](https://docs.python.org/3.8/whatsnew/3.8.html#notable-changes-in-python-3-8-10)
 Supports macOS 11.0 (Big Sur) and Apple Silicon.
 
 
-## Python 3.8.14
+## Python [3.8.14](https://docs.python.org/3.8/whatsnew/3.8.html#notable-security-feature-in-3-8-14)
 A security improvement in `int` <-> `str` conversions.
 
 
-## Python 3.9 to 3.9.14
+## Python 3.9 to [3.9.14](https://docs.python.org/3.9/whatsnew/3.9.html)
 * `dict` union operator `d1 | d2`, `d1 |= d2`.
 * Type hinting allowed standard collection types, e.g. `list[str]`.
 * Any valid expression can now be used as a decorator.
@@ -27,7 +27,7 @@ A security improvement in `int` <-> `str` conversions.
 
 ### Compatibility issues
   * => Use the `-W default` or `-W error` CLI option to check for DeprecationWarning in your code since various Python 2 backward compatibility details are being removed after Python 3.9. (Warnings Filter can be used to ignore warnings from third-party code.)
-  * => The `collections.*` aliases to `collections.abc.*` will be removed in Python 3.10. wcEcoli uses `collections.Mapping` and `collections.Mapping`.
+  * => The `collections.*` aliases to `collections.abc.*` will be removed in Python 3.10. wcEcoli uses `collections.Mapping` and `collections.Sequence`.
   * `__import__()` now raises ImportError instead of ValueError.
   * => The `__file__` attribute of the `__main__` module is now an absolute path.
   * => `"".replace("", s, n)` returns `s` instead of an empty string for all non-zero `n`, consistent with `"".replace("", s)`. Ditto for bytes and bytearray objects.
@@ -37,7 +37,7 @@ A security improvement in `int` <-> `str` conversions.
   * After Python 3.9, the `random` module will restrict its seeds to `None`, `int`, `float`, `str`, `bytes`, and `bytearray` values.
 
 
-## Python 3.10
+## Python [3.10.7](https://docs.python.org/3.10/whatsnew/3.10.html)
   * Structural Pattern Matching (match/case statements).
     * [PEP 636](https://www.python.org/dev/peps/pep-0636) Tutorial
     * [PEP 634](https://www.python.org/dev/peps/pep-0634) Specification
@@ -68,7 +68,7 @@ Precise line numbers for debugging and other tools.
   * Faster `map()`, `filter()`, `reversed()`, `bool()`, and `float()` via vectorcall.
 
 
-## Python 3.11
+## Python [3.11](https://docs.python.org/3.11/)
 * PEP 654: Exception Groups, `except*`.
 * PEP 678: Enriching Exceptions with Notes.
 * PEP 680: Add `tomllib` library to parse TOML files.
