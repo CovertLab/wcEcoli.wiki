@@ -1,4 +1,4 @@
-There are several jobs for continuous integration testing run by Jenkins on Sherlock.
+There are several jobs for continuous integration testing run by Jenkins (version 2.346.1) on Sherlock. This version of Jenkins is the latest version that supports Java 8, which is the default installation version of Java on Sherlock.
 
 Jobs tested everyday (output is saved to $PI_SCRATCH/wc_ecoli/...):
 - daily_build - 25 gens in basal condition and nosetests (performance)
